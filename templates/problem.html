@@ -4,12 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ARPACode - Problems</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+        }
+
+        #editor {
+            height: 400px;
+            border: 1px solid #444;
+            margin-top: 12px;
+        }
+    </style>
 </head>
 <body>
-    <h1>{{problem_name}}</h1>
-    <h1>Difficulty: {{problem_difficulty}}</h1>
-    <h1>Problem:</h1>
-    <h2>{{ problem_description }}</h2>
+    <h1>{{ problem_name }}</h1>
+    <h2>Difficulty: {{ problem_difficulty }}</h2>
 
+    <h2>Problem:</h2>
+    <p>{{ problem_description }}</p>
+
+    <form action="/submit" method="POST">
+        <label for="language">Language:</label>
+
+        <select id="language" name="language">
+            <option value="python">Python</option>
+            <option value="cpp">C++</option>
+        </select>
+
+        <div id="editor"></div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+    <script>
+        require.config({
+            paths: {
+                vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs"
+            }
+        });
+
+        require(["vs/editor/editor.main"], function () {
+            const editor = monaco.editor.create(
+                document.getElementById("editor"),
+                {
+                    value: "",
+                    language: "python",
+                    theme: "vs-dark",
+                    automaticLayout: true,
+                    minimap: { enabled: false }
+                }
+            );
+
+            const languageSelect = document.getElementById("language");
+
+            languageSelect.addEventListener("change", function () {
+                monaco.editor.setModelLanguage(
+                    editor.getModel(),
+                    languageSelect.value
+                );
+            });
+        });
+    </script>
 </body>
 </html>
