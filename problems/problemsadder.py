@@ -25,15 +25,3 @@ def add_problem(name, difficulty, description, tests):
         json.dump(problems, file, ensure_ascii=False, indent=4)
 
     return new_id
-
-tests = [
-    {"input": "2 3\n", "output": "5\n"},
-    {"input": "10 7\n", "output": "17\n"}
-]
-
-problem_id = add_problem(
-    "A + B",
-    "Easy",
-    "Read two numbers and print their sum.",
-    tests
-)
