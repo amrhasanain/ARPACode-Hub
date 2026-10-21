@@ -1,3 +1,18 @@
 [
-
+  {
+    "id": 1,
+    "name": "A + B",
+    "difficulty": "Easy",
+    "description": "Read two numbers and print their sum.",
+    "tests": [
+      {
+        "input": "2 3\n",
+        "output": "5\n"
+      },
+      {
+        "input": "10 7\n",
+        "output": "17\n"
+      }
+    ]
+  }
 ]
