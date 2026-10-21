@@ -25,7 +25,7 @@
     <h2>Problem:</h2>
     <p>{{ problem_description }}</p>
 
-    <form action="/submit" method="POST">
+    <form action="{{ request.path }}/submit" method="POST">
         <label for="language">Language:</label>
 
         <select id="language" name="language">
@@ -34,7 +34,9 @@
         </select>
 
         <div id="editor"></div>
-        <input type="hidden" name="problem_id" value="{{ problem_id }}">
+
+        <input type="hidden" id="code" name="code">
+
         <button type="submit">Submit</button>
     </form>
 
@@ -65,6 +67,10 @@
                     editor.getModel(),
                     languageSelect.value
                 );
+            });
+
+            document.querySelector("form").addEventListener("submit", function () {
+                document.getElementById("code").value = editor.getValue();
             });
         });
     </script>

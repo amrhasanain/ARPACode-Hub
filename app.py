@@ -4,6 +4,7 @@ from routes import signin
 from routes import _404
 from routes import home
 from routes import problem
+from routes import submit
 from flask import Flask
 from database import init_db
 
@@ -15,6 +16,7 @@ app.register_blueprint(login.login_bp)
 app.register_blueprint(_404.notfound404)
 app.register_blueprint(home.home)
 app.register_blueprint(problem.problem)
+app.register_blueprint(submit.submit)
 
 if __name__ == "__main__":
     init_db()
