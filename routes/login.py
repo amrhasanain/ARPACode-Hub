@@ -1,12 +1,20 @@
 from flask import Blueprint, render_template, request, session, redirect, url_for
 from database import get_db
-import bcrypt
+from argon2 import PasswordHasher
+from argon2.exceptions import (
+    VerifyMismatchError,
+    VerificationError,
+    InvalidHashError,
+)
 
 login_bp = Blueprint("login", __name__)
+password_hasher = PasswordHasher()  
+
 
 @login_bp.route("/login", methods=["GET", "POST"])
 def log_in():
     error = None
+
     if request.method == "POST":
         email = request.form.get("email")
         username = request.form.get("username")
@@ -17,28 +25,30 @@ def log_in():
         else:
             db = get_db()
 
-            user = db.execute(
-                """
-                SELECT * FROM users
-                WHERE email = ? AND username = ?
-                """,
-                (email, username)
-            ).fetchone()
-
-            db.close()
+            try:
+                user = db.execute(
+                    """
+                    SELECT username, password_hash
+                    FROM users
+                    WHERE email = %s AND username = %s
+                    """,
+                    (email, username)
+                ).fetchone()
+            finally:
+                db.close()
 
             if user is None:
                 error = "Invalid username, password or email"
             else:
-                stored_hash = user["password_hash"]
-
-                if bcrypt.checkpw(
-                    password.encode("utf-8"),
-                    stored_hash.encode("utf-8")
-                ):
+                try:
+                    password_hasher.verify(user["password_hash"], password)
                     session["username"] = user["username"]
                     return redirect(url_for("home._home_"))
-                else:
+                except (
+                    VerifyMismatchError,
+                    VerificationError,
+                    InvalidHashError,
+                ):
                     error = "Invalid username, password or email"
 
     return render_template("login.html", error=error)

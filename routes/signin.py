@@ -1,13 +1,16 @@
 from flask import Blueprint, render_template, request, session, redirect, url_for
 from database import get_db
-import bcrypt
-
+from argon2 import PasswordHasher
+from psycopg.errors import UniqueViolation
 
 signin_bp = Blueprint("signin", __name__)
+password_hasher = PasswordHasher()  # Argon2id افتراضيًا
+
 
 @signin_bp.route("/signin", methods=["GET", "POST"])
 def sign_in():
     error = None
+
     if request.method == "POST":
         email = request.form.get("email")
         username = request.form.get("username")
@@ -17,35 +20,42 @@ def sign_in():
             error = "Please fill in all fields"
         else:
             db = get_db()
-            existing_email = db.execute(
-                "SELECT * FROM users WHERE email = ?",
-                (email,)
-            ).fetchone()
-            if existing_email:
-                db.close()
-                error = "This email is already used"
-            else:
-                existing_username = db.execute(
-                    "SELECT * FROM users WHERE username = ?",
-                    (username,)
+
+            try:
+                existing_user = db.execute(
+                    """
+                    SELECT email, username
+                    FROM users
+                    WHERE email = %s OR username = %s
+                    """,
+                    (email, username)
                 ).fetchone()
-                if existing_username:
-                    db.close()
-                    error = "This username is already used"
+
+                if existing_user:
+                    if existing_user["email"] == email:
+                        error = "This email is already used"
+                    else:
+                        error = "This username is already used"
                 else:
-                    password_hash = bcrypt.hashpw(
-                        password.encode("utf-8"),
-                        bcrypt.gensalt()
-                    )
+                    password_hash = password_hasher.hash(password)
+
                     db.execute(
                         """
                         INSERT INTO users (email, username, password_hash)
-                        VALUES (?, ?, ?)
+                        VALUES (%s, %s, %s)
                         """,
-                        (email, username, password_hash.decode("utf-8"))
+                        (email, username, password_hash)
                     )
                     db.commit()
-                    db.close()
+
                     session["username"] = username
                     return redirect(url_for("home._home_"))
+
+            except UniqueViolation:
+                # احتياطًا لو طلبان سجّلا نفس البريد أو الاسم في نفس الوقت
+                db.rollback()
+                error = "This email or username is already used"
+            finally:
+                db.close()
+
     return render_template("signin.html", error=error)
