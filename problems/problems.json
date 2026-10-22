@@ -1,18 +1,98 @@
 [
   {
     "id": 1,
-    "name": "A + B",
+    "name": "Say Hello, World",
     "difficulty": "Easy",
-    "description": "Read two numbers and print their sum.",
+    "description": "Print 'Hello, World' in the terminal",
+    "creator" : "TheArch",
     "tests": [
       {
-        "input": "2\n3\n",
-        "output": "5\n"
+        "input": "",
+        "output": "Hello, World\n"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Say Hello, User",
+    "difficulty": "Easy",
+    "creator" : "TheArch",
+    "description": "Read the name and print 'Hello, name'",
+    "tests": [
+      {
+        "input": "programmer\n",
+        "output": "Hello, programmer\n"
       },
       {
-        "input": "10\n7\n",
-        "output": "17\n"
+        "input": "guys\n",
+        "output": "Hello, guys\n"
       }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "A + B",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "Read two integers A and B (each on its own line) and print their sum.\nConstraints: -10^18 <= A, B <= 10^18",
+    "tests": [
+      { "input": "2\n3\n", "output": "5\n" },
+      { "input": "10\n7\n", "output": "17\n" },
+      { "input": "0\n0\n", "output": "0\n" },
+      { "input": "-5\n3\n", "output": "-2\n" },
+      { "input": "1000000000000000000\n1000000000000000000\n", "output": "2000000000000000000\n" }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Even or Odd",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "Read an integer N and print 'Even' if it is even, otherwise print 'Odd'.",
+    "tests": [
+      { "input": "4\n", "output": "Even\n" },
+      { "input": "7\n", "output": "Odd\n" },
+      { "input": "0\n", "output": "Even\n" },
+      { "input": "-3\n", "output": "Odd\n" }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Maximum of Three",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "Read three integers (each on its own line) and print the largest one.",
+    "tests": [
+      { "input": "1\n2\n3\n", "output": "3\n" },
+      { "input": "9\n4\n6\n", "output": "9\n" },
+      { "input": "-1\n-5\n-3\n", "output": "-1\n" },
+      { "input": "5\n5\n5\n", "output": "5\n" }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Sum from 1 to N",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "Read an integer N (1 <= N <= 10^9) and print the sum 1 + 2 + ... + N.\nHint: a loop may be too slow.",
+    "tests": [
+      { "input": "1\n", "output": "1\n" },
+      { "input": "10\n", "output": "55\n" },
+      { "input": "100\n", "output": "5050\n" },
+      { "input": "1000000000\n", "output": "500000000500000000\n" }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Reverse a String",
+    "difficulty": "Medium",
+    "creator": "TheArch",
+    "description": "Read a string S (no spaces) and print it reversed.",
+    "tests": [
+      { "input": "hello\n", "output": "olleh\n" },
+      { "input": "a\n", "output": "a\n" },
+      { "input": "racecar\n", "output": "racecar\n" },
+      { "input": "ARPACode\n", "output": "edoCAPRA\n" }
     ]
   }
 ]
