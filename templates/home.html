@@ -15,6 +15,7 @@
             <span class="brand-mark">A<span>.</span></span><span class="brand-name">ARPA<span>CODE</span></span>
         </a>
         <nav class="topbar-nav" aria-label="Main navigation"><a class="nav-link is-active" href="{{ url_for('home._home_') }}">Problems</a></nav>
+        <a class="create-button" href="/create-problem"><span aria-hidden="true">＋</span> Create problem</a>
         <div class="user-chip"><span class="user-avatar" aria-hidden="true">{{ username[:1]|upper }}</span><span class="user-name">{{ username }}</span><span class="online-dot" title="Signed in"></span></div>
     </header>
     <main class="page-wrap">
@@ -53,3 +54,5 @@
     <script src="{{ url_for('static', filename='js/home.js') }}"></script>
 </body>
 </html>
+
+

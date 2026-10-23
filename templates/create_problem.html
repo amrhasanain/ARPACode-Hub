@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <title>Create a problem — ARPACode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/create_problem.css') }}">
+</head>
+<body class="create-page">
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home._home_') }}" aria-label="ARPACode home"><span class="brand-mark">A<span>.</span></span><span class="brand-name">ARPA<span>CODE</span></span></a>
+        <a class="back-link" href="{{ url_for('home._home_') }}"><span aria-hidden="true">←</span> Problem library</a>
+        <div class="user-chip"><span class="user-avatar">{{ username[:1]|upper }}</span><span>{{ username }}</span></div>
+    </header>
+
+    <main class="page-wrap">
+        <div class="page-heading">
+            <div class="breadcrumbs"><a href="{{ url_for('home._home_') }}">Problems</a><span>/</span><span>Create</span></div>
+            <div class="heading-row"><div><div class="eyebrow"><span></span> CHALLENGE WORKSHOP</div><h1>Create a problem</h1><p>Craft a clear challenge and give it the test cases it deserves.</p></div><div class="step-indicator"><span class="step-number">01</span><span>NEW CHALLENGE</span></div></div>
+        </div>
+
+        {% if error %}<div class="error-banner" role="alert"><span class="error-icon">!</span><span>{{ error }}</span></div>{% endif %}
+
+        <div class="editorial-layout">
+            <form class="form-card" action="{{ url_for('create_problem.create_problem_route') }}" method="POST" id="problemForm">
+                <div class="form-section-heading"><span class="section-number">01</span><div><h2>Problem details</h2><p>Start with the information solvers will see.</p></div></div>
+                <div class="field-grid">
+                    <label class="field field-wide" for="problemName"><span class="field-label">Problem title <i>*</i></span><input id="problemName" name="name" type="text" maxlength="120" placeholder="e.g. Sum of Two Numbers" value="{{ form_data.name }}" required><span class="field-hint">Keep it short and easy to remember.</span></label>
+                    <label class="field" for="difficulty"><span class="field-label">Difficulty <i>*</i></span><select id="difficulty" name="difficulty" required><option value="" disabled {% if not form_data.difficulty %}selected{% endif %}>Choose a level</option><option value="Easy" {% if form_data.difficulty == 'Easy' %}selected{% endif %}>Easy</option><option value="Medium" {% if form_data.difficulty == 'Medium' %}selected{% endif %}>Medium</option><option value="Hard" {% if form_data.difficulty == 'Hard' %}selected{% endif %}>Hard</option></select><span class="field-hint">Choose the expected skill level.</span></label>
+                    <div class="field creator-field"><span class="field-label">Created by</span><div class="creator-value"><span class="creator-avatar">{{ username[:1]|upper }}</span>{{ username }}<span class="verified-mark">✓</span></div><span class="field-hint">This is linked to your account.</span></div>
+                    <label class="field field-wide" for="description"><span class="field-label">Problem statement <i>*</i></span><textarea id="description" name="description" rows="8" maxlength="12000" placeholder="Explain the task, input, output, and any constraints..." required>{{ form_data.description }}</textarea><span class="field-hint"><span id="descriptionCount">{{ form_data.description|length }}</span> / 12,000 characters</span></label>
+                </div>
+
+                <div class="section-divider"></div>
+                <section class="tests-section">
+                    <div class="form-section-heading tests-heading"><span class="section-number">02</span><div><h2>Test cases</h2><p>Private examples used to check submitted solutions.</p></div><span class="test-count" id="testCount">{{ test_cases|length }} TEST</span></div>
+                    <div class="test-list" id="testCases">
+                        {% for test in test_cases %}
+                        <article class="test-card" data-test-card>
+                            <div class="test-card-heading"><div><span class="test-index">TEST {{ '%02d'|format(loop.index) }}</span><strong>Test case {{ loop.index }}</strong></div><button class="remove-test" type="button" data-remove-test aria-label="Remove test case {{ loop.index }}" {% if loop.length == 1 %}disabled{% endif %}>×</button></div>
+                            <div class="test-fields">
+                                <label class="field" for="testInput{{ loop.index }}"><span class="field-label">Input</span><textarea id="testInput{{ loop.index }}" name="test_input[]" rows="4" placeholder="Input passed to the program">{{ test.input }}</textarea></label>
+                                <label class="field" for="testOutput{{ loop.index }}"><span class="field-label">Expected output</span><textarea id="testOutput{{ loop.index }}" name="test_output[]" rows="4" placeholder="Expected program output">{{ test.output }}</textarea></label>
+                            </div>
+                        </article>
+                        {% endfor %}
+                    </div>
+                    <button class="add-test-button" type="button" id="addTest"><span>＋</span> Add another test case</button>
+                </section>
+
+                <div class="form-actions"><a class="cancel-button" href="{{ url_for('home._home_') }}">Cancel</a><button class="save-button" type="submit"><span>Save problem</span><span aria-hidden="true">→</span></button></div>
+            </form>
+
+            <aside class="preview-column">
+                <div class="preview-card">
+                    <div class="preview-topline"><span class="preview-dot"></span> LIVE PREVIEW <span class="preview-label">SOLVER VIEW</span></div>
+                    <div class="preview-body"><span class="difficulty-chip" id="previewDifficulty">Difficulty</span><h2 id="previewName">Your problem title</h2><div class="preview-rule"></div><h3><span>⌘</span> Problem statement</h3><p id="previewDescription">Your problem statement will appear here as you write it. Add enough detail to make the challenge clear.</p></div>
+                    <div class="preview-foot"><span class="lock-icon">▣</span><span>Test cases stay private and are only used by the judge.</span></div>
+                </div>
+                <div class="author-note"><span class="note-mark">✦</span><div><strong>Good problems are clear problems.</strong><p>Describe the input and expected output, and include edge cases in your tests.</p></div></div>
+            </aside>
+        </div>
+    </main>
+    <template id="testCaseTemplate"><article class="test-card" data-test-card><div class="test-card-heading"><div><span class="test-index">TEST</span><strong>Test case</strong></div><button class="remove-test" type="button" data-remove-test aria-label="Remove test case">×</button></div><div class="test-fields"><label class="field"><span class="field-label">Input</span><textarea name="test_input[]" rows="4" placeholder="Input passed to the program"></textarea></label><label class="field"><span class="field-label">Expected output</span><textarea name="test_output[]" rows="4" placeholder="Expected program output"></textarea></label></div></article></template>
+    <script src="{{ url_for('static', filename='js/create_problem.js') }}"></script>
+</body>
+</html>
