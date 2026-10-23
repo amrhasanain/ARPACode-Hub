@@ -3,12 +3,12 @@ from database import get_db
 from argon2 import PasswordHasher
 from psycopg.errors import UniqueViolation
 
-signin_bp = Blueprint("signin", __name__)
+signup_bp = Blueprint("signup", __name__)
 password_hasher = PasswordHasher()  # Argon2id افتراضيًا
 
 
-@signin_bp.route("/signin", methods=["GET", "POST"])
-def sign_in():
+@signup_bp.route("/signup", methods=["GET", "POST"])
+def sign_up():
     error = None
 
     if request.method == "POST":
@@ -58,4 +58,4 @@ def sign_in():
             finally:
                 db.close()
 
-    return render_template("signin.html", error=error)
+    return render_template("signup.html", error=error)

@@ -1,6 +1,6 @@
 import httpx
 from flask import Blueprint, render_template, session, redirect, url_for, abort, request
-from problems.fetcher import get_problem
+from database import get_problem
 from judge import judge
 
 submit = Blueprint("submit", __name__)

@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, session, redirect, url_for, abort
-from problems.fetcher import get_problem
+from database import get_problem
 
 problem = Blueprint("problem", __name__)
 

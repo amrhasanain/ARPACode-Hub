@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, session, redirect, url_for
-from problems.problemsloader import readproblems
+from database import get_problems
 
 home = Blueprint("home", __name__)
 
@@ -7,4 +7,4 @@ home = Blueprint("home", __name__)
 def _home_():
     if "username" not in session:
         return redirect(url_for("login.log_in"))
-    return render_template("home.html",problems=readproblems(),username=session["username"])
+    return render_template("home.html",problems=get_problems(),username=session["username"])
