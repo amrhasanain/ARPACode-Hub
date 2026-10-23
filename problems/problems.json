@@ -94,5 +94,68 @@
       { "input": "racecar\n", "output": "racecar\n" },
       { "input": "ARPACode\n", "output": "edoCAPRA\n" }
     ]
+  },
+  {
+    "id": 8,
+    "name": "Square of a Number",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "Read an integer N (-10^9 <= N <= 10^9) and print N * N.",
+    "tests": [
+      { "input": "0\n", "output": "0\n" },
+      { "input": "5\n", "output": "25\n" },
+      { "input": "-4\n", "output": "16\n" },
+      { "input": "1000000000\n", "output": "1000000000000000000\n" }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Positive, Negative or Zero",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "Read an integer N. Print 'Positive' if N > 0, 'Negative' if N < 0, or 'Zero' if N = 0.",
+    "tests": [
+      { "input": "5\n", "output": "Positive\n" },
+      { "input": "-3\n", "output": "Negative\n" },
+      { "input": "0\n", "output": "Zero\n" },
+      { "input": "1000000000\n", "output": "Positive\n" }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Minimum of Two",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "Read two integers (each on its own line) and print the smaller one.",
+    "tests": [
+      { "input": "3\n8\n", "output": "3\n" },
+      { "input": "10\n-2\n", "output": "-2\n" },
+      { "input": "7\n7\n", "output": "7\n" },
+      { "input": "-5\n-9\n", "output": "-9\n" }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Multiplication Table",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "Read an integer N (1 <= N <= 100) and print its multiplication table from 1 to 10, one line per row in the format 'N x i = result'.",
+    "tests": [
+      { "input": "2\n", "output": "2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\n2 x 4 = 8\n2 x 5 = 10\n2 x 6 = 12\n2 x 7 = 14\n2 x 8 = 16\n2 x 9 = 18\n2 x 10 = 20\n" },
+      { "input": "7\n", "output": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70\n" }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Sum of Array",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "The first line contains N (1 <= N <= 1000). The second line contains N integers separated by spaces.\nPrint their sum.",
+    "tests": [
+      { "input": "5\n3 1 4 1 5\n", "output": "14\n" },
+      { "input": "1\n7\n", "output": "7\n" },
+      { "input": "3\n-2 0 -5\n", "output": "-7\n" },
+      { "input": "4\n9 8 7 6\n", "output": "30\n" }
+    ]
   }
 ]
