@@ -103,3 +103,17 @@ def add_problem(name, difficulty, description, creator, tests):
             """, (problem_id, test["input"], test["output"]))
 
     return problem_id
+
+def delete_problem(problem_id, creator):
+    """Delete a problem only when the requester is its creator."""
+    with get_db() as conn:
+        deleted = conn.execute(
+            """
+            DELETE FROM problems
+            WHERE problem_id = %s AND creator = %s
+            RETURNING problem_id
+            """,
+            (problem_id, creator),
+        ).fetchone()
+
+    return deleted is not None

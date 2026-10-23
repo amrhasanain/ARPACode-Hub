@@ -19,6 +19,7 @@
         <div class="user-chip"><span class="user-avatar" aria-hidden="true">{{ username[:1]|upper }}</span><span class="user-name">{{ username }}</span><span class="online-dot" title="Signed in"></span></div>
     </header>
     <main class="page-wrap">
+        {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash-message flash-{{ category }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}
         <section class="welcome-panel">
             <div class="welcome-copy">
                 <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CODING SPACE</div>
@@ -54,5 +55,6 @@
     <script src="{{ url_for('static', filename='js/home.js') }}"></script>
 </body>
 </html>
+
 
 

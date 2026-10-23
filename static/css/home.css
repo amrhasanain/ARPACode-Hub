@@ -8,3 +8,4 @@
 
 .create-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #50e3a45c;border-radius:9px;background:linear-gradient(110deg,#23a978,#2878a0);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px #24ab7a24;transition:transform .2s,box-shadow .2s}.create-button:hover{transform:translateY(-2px);box-shadow:0 10px 23px #24ab7a45}.create-button span{font-size:17px;line-height:1}
 @media(max-width:600px){.create-button{padding:8px 10px;font-size:0;gap:0}.create-button span{font-size:20px}}
+.flash-message{margin:0 0 18px;padding:12px 15px;border:1px solid #50e3a448;border-radius:9px;background:#50e3a410;color:#a2f1cb;font-size:11px}.flash-error{border-color:#ff778b55;background:#ff778b12;color:#ff9baa}

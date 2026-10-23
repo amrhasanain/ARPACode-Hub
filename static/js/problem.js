@@ -1,4 +1,9 @@
 (() => {
+    const deleteForm = document.getElementById("deleteProblemForm");
+    deleteForm?.addEventListener("submit", (event) => {
+        const confirmed = window.confirm("Delete this problem and all of its test cases? This cannot be undone.");
+        if (!confirmed) event.preventDefault();
+    });
     const form = document.getElementById("solutionForm");
     const languageSelect = document.getElementById("language");
     const codeInput = document.getElementById("code");
@@ -97,3 +102,4 @@
         }
     });
 })();
+

@@ -16,7 +16,7 @@
     <main class="workspace">
         <section class="statement-column">
             <div class="breadcrumbs"><a href="{{ url_for('home._home_') }}">Problems</a><span>/</span><span>{{ problem_name }}</span></div>
-            <div class="problem-heading"><div class="problem-kicker">CODING CHALLENGE</div><h1>{{ problem_name }}</h1><span class="difficulty-badge difficulty-{{ problem_difficulty|lower }}"><i></i>{{ problem_difficulty }}</span></div>
+            <div class="problem-heading"><div class="problem-kicker">CODING CHALLENGE</div><h1>{{ problem_name }}</h1><div class="problem-heading-meta"><span class="difficulty-badge difficulty-{{ problem_difficulty|lower }}"><i></i>{{ problem_difficulty }}</span>{% if creator == username %}<form class="delete-problem-form" id="deleteProblemForm" action="{{ url_for('problem.delete_problem_route', problem_id=problem_id) }}" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="delete-problem-button" type="submit"><span aria-hidden="true">⌫</span> Delete problem</button></form>{% endif %}</div></div>
             <article class="statement-card"><div class="statement-title"><span class="statement-icon">⌘</span><h2>Problem statement</h2></div><div class="statement-body">{{ problem_description }}</div></article>
             <div class="statement-note"><span class="note-icon">✦</span><p>Take your time, think through the edge cases, and submit when you’re ready.</p></div>
         </section>
@@ -39,3 +39,4 @@
     <script src="{{ url_for('static', filename='js/problem.js') }}"></script>
 </body>
 </html>
+
