@@ -3,76 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARPACode - Problems</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 24px;
-        }
-
-        #editor {
-            height: 400px;
-            border: 1px solid #444;
-            margin-top: 12px;
-        }
-    </style>
+    <meta name="theme-color" content="#080d18">
+    <title>{{ problem_name }} — ARPACode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/problem.css') }}">
 </head>
-<body>
-    <h1>{{ problem_name }}</h1>
-    <h2>Difficulty: {{ problem_difficulty }}</h2>
-
-    <h2>Problem:</h2>
-    <p>{{ problem_description }}</p>
-
-    <form action="{{ request.path }}/submit" method="POST">
-        <label for="language">Language:</label>
-
-        <select id="language" name="language">
-            <option value="python">Python</option>
-            <option value="cpp">C++</option>
-        </select>
-
-        <div id="editor"></div>
-
-        <input type="hidden" id="code" name="code">
-
-        <button type="submit">Submit</button>
-    </form>
-
+<body class="problem-page">
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home._home_') }}" aria-label="ARPACode home"><span class="brand-mark">A<span>.</span></span><span class="brand-name">ARPA<span>CODE</span></span></a>
+        <a class="back-link" href="{{ url_for('home._home_') }}"><span aria-hidden="true">←</span> Problem library</a>
+        <div class="workspace-status"><span></span> WORKSPACE READY</div>
+    </header>
+    <main class="workspace">
+        <section class="statement-column">
+            <div class="breadcrumbs"><a href="{{ url_for('home._home_') }}">Problems</a><span>/</span><span>{{ problem_name }}</span></div>
+            <div class="problem-heading"><div class="problem-kicker">CODING CHALLENGE</div><h1>{{ problem_name }}</h1><span class="difficulty-badge difficulty-{{ problem_difficulty|lower }}"><i></i>{{ problem_difficulty }}</span></div>
+            <article class="statement-card"><div class="statement-title"><span class="statement-icon">⌘</span><h2>Problem statement</h2></div><div class="statement-body">{{ problem_description }}</div></article>
+            <div class="statement-note"><span class="note-icon">✦</span><p>Take your time, think through the edge cases, and submit when you’re ready.</p></div>
+        </section>
+        <section class="editor-column" aria-label="Code editor">
+            <div class="editor-card">
+                <div class="editor-heading"><div><div class="editor-kicker">YOUR SOLUTION</div><h2>Code workspace</h2></div><span class="editor-live"><i></i> READY</span></div>
+                <form id="solutionForm" action="{{ request.path }}/submit" method="POST">
+                    <div class="editor-toolbar"><label class="language-label" for="language">Language</label><select id="language" name="language"><option value="python">Python 3</option><option value="cpp">C++</option></select><button class="reset-button" type="button" id="resetCode" title="Reset editor content"><span aria-hidden="true">↺</span> Reset</button></div>
+                    <div class="editor-frame"><div id="editor" aria-label="Source code editor"></div></div>
+                    <input type="hidden" id="code" name="code">
+                    <div class="editor-footer"><span><i class="status-dot"></i> Code stays in your browser</span><span id="cursorInfo">Ln 1, Col 1</span></div>
+                    <div class="submit-row"><p>Ready to see how your solution performs?</p><button class="submit-button" type="submit"><span>Submit solution</span><span aria-hidden="true">→</span></button></div>
+                    <div class="editor-error" id="editorError" role="alert" hidden></div>
+                </form>
+            </div>
+            <div class="shortcut-hint"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd><span>to submit your solution</span></div>
+        </section>
+    </main>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
-    <script>
-        require.config({
-            paths: {
-                vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs"
-            }
-        });
-
-        require(["vs/editor/editor.main"], function () {
-            const editor = monaco.editor.create(
-                document.getElementById("editor"),
-                {
-                    value: "",
-                    language: "python",
-                    theme: "vs-dark",
-                    automaticLayout: true,
-                    minimap: { enabled: false }
-                }
-            );
-
-            const languageSelect = document.getElementById("language");
-
-            languageSelect.addEventListener("change", function () {
-                monaco.editor.setModelLanguage(
-                    editor.getModel(),
-                    languageSelect.value
-                );
-            });
-
-            document.querySelector("form").addEventListener("submit", function () {
-                document.getElementById("code").value = editor.getValue();
-            });
-        });
-    </script>
+    <script src="{{ url_for('static', filename='js/problem.js') }}"></script>
 </body>
 </html>

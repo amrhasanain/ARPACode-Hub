@@ -3,11 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARPACode - Submit</title>
+    <meta name="theme-color" content="#080d18">
+    <title>{{ verdict }} — ARPACode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/submit.css') }}">
 </head>
-<body>
-    <h1>Problem: {{ problem_name }}</h1>
-    <h2>{{ verdict }}</h2>
-    <h3>Passed {{ passed }} from {{ total }}</h3>
+<body class="result-page">
+    <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home._home_') }}" aria-label="ARPACode home"><span class="brand-mark">A<span>.</span></span><span class="brand-name">ARPA<span>CODE</span></span></a>
+        <a class="back-link" href="{{ request.path.replace('/submit', '') }}"><span aria-hidden="true">←</span> Back to problem</a>
+    </header>
+    {% set accepted = verdict == 'Accepted' %}
+    <main class="result-wrap">
+        <div class="result-eyebrow"><span></span> SUBMISSION REPORT</div>
+        <section class="result-card {{ 'is-accepted' if accepted else 'has-issue' }}">
+            <div class="result-topline"><span class="result-label">JUDGE RESULT</span><span class="result-id">ARPACODE / RUN</span></div>
+            <div class="result-main">
+                <div class="verdict-symbol" aria-hidden="true">{% if accepted %}✓{% else %}!{% endif %}</div>
+                <div class="verdict-copy"><div class="verdict-caption">{{ 'NICE WORK' if accepted else 'KEEP DEBUGGING' }}</div><h1>{{ verdict }}</h1><p>{{ problem_name }}</p></div>
+            </div>
+            <div class="result-divider"></div>
+            <div class="test-summary">
+                <div class="score-ring" id="scoreRing" data-passed="{{ passed }}" data-total="{{ total }}"><div class="score-ring-inner"><strong>{{ passed }}</strong><span>of {{ total }}</span></div></div>
+                <div class="score-copy"><span class="score-caption">TEST CASES PASSED</span><strong>{{ passed }} <span>/ {{ total }}</span></strong><p>{% if accepted %}Every test passed. Your solution is looking good.{% else %}Review your approach and give it another try.{% endif %}</p></div>
+            </div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+            <div class="result-actions"><a class="secondary-button" href="{{ request.path.replace('/submit', '') }}">Try again <span aria-hidden="true">↻</span></a><a class="primary-button" href="{{ url_for('home._home_') }}">Back to problems <span aria-hidden="true">→</span></a></div>
+        </section>
+        <p class="result-footnote"><span>⌘</span> Every submission is another step forward.</p>
+    </main>
+    <script src="{{ url_for('static', filename='js/submit.js') }}"></script>
 </body>
 </html>

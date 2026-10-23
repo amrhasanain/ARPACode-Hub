@@ -3,21 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARPACode - Home</title>
+    <meta name="theme-color" content="#080d18">
+    <title>ARPACode — Problem Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
 </head>
-<body>
-    <h1>Hello, {{ username }}</h1>
-    <h1>Welcome to ARPACode</h1>
-    <h2>Problems:</h2>
-    <ul>
-        {% for problem in problems %}
-            <li>
-                <a href="/problems/{{ problem.id }}">
-                    {{ problem.name }} — prepared by {{ problem.creator }} — {{ problem.difficulty }}
+<body class="home-page">
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home._home_') }}" aria-label="ARPACode home">
+            <span class="brand-mark">A<span>.</span></span><span class="brand-name">ARPA<span>CODE</span></span>
+        </a>
+        <nav class="topbar-nav" aria-label="Main navigation"><a class="nav-link is-active" href="{{ url_for('home._home_') }}">Problems</a></nav>
+        <div class="user-chip"><span class="user-avatar" aria-hidden="true">{{ username[:1]|upper }}</span><span class="user-name">{{ username }}</span><span class="online-dot" title="Signed in"></span></div>
+    </header>
+    <main class="page-wrap">
+        <section class="welcome-panel">
+            <div class="welcome-copy">
+                <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CODING SPACE</div>
+                <h1>Build your next<br><span>big idea.</span></h1>
+                <p>Choose a challenge, write your solution, and keep getting better with every submission.</p>
+                <a class="primary-link" href="#problem-library">Explore problems <span aria-hidden="true">↘</span></a>
+            </div>
+            <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div><div class="art-core"><span>&lt;/&gt;</span></div><span class="orbit-point point-one"></span><span class="orbit-point point-two"></span><span class="art-label label-top">THINK</span><span class="art-label label-bottom">BUILD · SOLVE</span></div>
+            <div class="welcome-footer"><span>WELCOME BACK</span><strong>{{ username }}</strong></div>
+        </section>
+        <section class="library-section" id="problem-library">
+            <div class="section-heading"><div><div class="eyebrow">THE CHALLENGE BOARD</div><h2>Problem library</h2><p>Find the next problem worth solving.</p></div><div class="problem-total"><strong>{{ problems|length }}</strong><span>challenges<br>available</span></div></div>
+            <div class="library-toolbar">
+                <label class="search-box" for="problemSearch"><span aria-hidden="true">⌕</span><input id="problemSearch" type="search" placeholder="Search problems..." autocomplete="off"><kbd>/</kbd></label>
+                <label class="filter-wrap" for="difficultyFilter"><span class="sr-only">Filter by difficulty</span><select id="difficultyFilter"><option value="all">All difficulties</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select><span class="select-chevron" aria-hidden="true">⌄</span></label>
+            </div>
+            <div class="results-line"><span><strong id="visibleCount">{{ problems|length }}</strong> problems</span><span class="results-divider"></span><span>Curated for curious minds</span></div>
+            <div class="problem-grid" id="problemGrid">
+                {% for problem in problems %}
+                <a class="problem-card" href="{{ url_for('problem.problem_route', problem_id=problem.id) }}" data-difficulty="{{ problem.difficulty|lower }}" data-search="{{ (problem.name ~ ' ' ~ problem.creator ~ ' ' ~ problem.difficulty)|lower }}">
+                    <div class="card-topline"><span class="problem-number">#{{ '%02d'|format(problem.id) }}</span><span class="difficulty-badge difficulty-{{ problem.difficulty|lower }}"><span></span>{{ problem.difficulty }}</span></div>
+                    <div class="card-content"><h3>{{ problem.name }}</h3><p>{{ problem.description|truncate(116, true, '…') }}</p></div>
+                    <div class="card-bottomline"><span class="creator"><span class="creator-icon">✦</span> {{ problem.creator }}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
                 </a>
-            </li>
-        {% endfor %}
-    </ul>
-
+                {% else %}
+                <div class="empty-library"><span class="empty-icon">⌘</span><h3>Your challenge board is empty</h3><p>New problems will show up here when they are added.</p></div>
+                {% endfor %}
+            </div>
+            <div class="empty-state" id="emptyState" hidden><span class="empty-icon">⌕</span><h3>No matching problems</h3><p>Try another search term or difficulty.</p><button type="button" id="clearFilters">Clear filters</button></div>
+        </section>
+        <footer class="page-footer"><span>© ARPACode</span><span>Made for the joy of solving.</span></footer>
+    </main>
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
 </body>
 </html>

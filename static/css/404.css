@@ -1,0 +1,431 @@
+:root {
+      color-scheme: dark;
+      --text: #f8fafc;
+      --muted: #a9b5ca;
+      --indigo: #6366f1;
+      --cyan: #38bdf8;
+      --glass: rgba(8, 12, 26, .68);
+      --line: rgba(255, 255, 255, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      position: relative;
+      isolation: isolate;
+      background: #02040c;
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    .space {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse at 50% 45%,
+        #10152c 0%,
+        #070a17 42%,
+        #02040c 78%
+      );
+    }
+
+    #stars,
+    #meteors {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .nebula {
+      position: absolute;
+      width: 52vmax;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .16;
+      pointer-events: none;
+      animation: drift 30s ease-in-out infinite alternate;
+    }
+
+    .nebula.one {
+      top: -30%;
+      right: -14%;
+      background: #5b21b6;
+    }
+
+    .nebula.two {
+      bottom: -35%;
+      left: -18%;
+      background: #0e7490;
+      animation-direction: alternate-reverse;
+    }
+
+    .galaxy {
+      position: absolute;
+      width: 150vmax;
+      height: 34vmax;
+      top: 30%;
+      left: -22vmax;
+      transform: rotate(-19deg);
+      background: radial-gradient(
+        ellipse,
+        rgba(148, 120, 255, .12),
+        rgba(56, 140, 250, .06) 38%,
+        transparent 70%
+      );
+      filter: blur(45px);
+      animation: galaxy 65s ease-in-out infinite alternate;
+    }
+
+    .planet {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 10s ease-in-out infinite alternate;
+    }
+
+    .planet.mars {
+      width: clamp(56px, 8vw, 94px);
+      aspect-ratio: 1;
+      top: 13%;
+      right: 13%;
+      background: radial-gradient(
+        circle at 32% 28%,
+        #ffedd5,
+        #f97316 36%,
+        #9a3412 68%,
+        #200804 100%
+      );
+      box-shadow:
+        inset -20px -18px 30px #000b,
+        0 0 40px #ea580c55;
+    }
+
+    .planet.moon {
+      width: clamp(68px, 10vw, 118px);
+      aspect-ratio: 1;
+      bottom: 12%;
+      left: 9%;
+      background: radial-gradient(
+        circle at 35% 30%,
+        #fff,
+        #d6d3d1 35%,
+        #78716c 67%,
+        #0c0a09 100%
+      );
+      box-shadow:
+        inset -22px -20px 35px #000d,
+        0 0 34px #d6d3d133;
+      animation-delay: -4s;
+    }
+
+    .saturn {
+      position: absolute;
+      top: 15%;
+      left: 12%;
+      width: 190px;
+      height: 120px;
+      opacity: .55;
+      transform: rotate(-20deg);
+      animation: float 12s ease-in-out infinite alternate-reverse;
+    }
+
+    .saturn::before {
+      content: "";
+      position: absolute;
+      inset: 37px 0;
+      border: 5px solid #fbbf2477;
+      border-top-color: #fbbf2422;
+      border-radius: 50%;
+    }
+
+    .saturn::after {
+      content: "";
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      left: 59px;
+      top: 24px;
+      background: radial-gradient(
+        circle at 34% 30%,
+        #fffbeb,
+        #f59e0b 42%,
+        #78350f 75%,
+        #160b02
+      );
+      box-shadow: inset -14px -14px 24px #000c;
+    }
+
+    @keyframes float {
+      to {
+        translate: 0 -16px;
+      }
+    }
+
+    @keyframes drift {
+      to {
+        transform: translate(4%, 5%) scale(1.12);
+      }
+    }
+
+    @keyframes galaxy {
+      to {
+        translate: 5vmax 0;
+      }
+    }
+
+    .card {
+      width: min(100%, 690px);
+      position: relative;
+      z-index: 1;
+      padding: clamp(34px, 6vw, 62px) clamp(24px, 7vw, 72px);
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      backdrop-filter: blur(26px) saturate(140%);
+      box-shadow:
+        0 40px 100px #000b,
+        0 0 80px #6366f126,
+        inset 0 1px 2px #ffffff2b;
+      animation: appear .8s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(155deg, #ffffff13, transparent 32%);
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      color: #e8eaff;
+      font-weight: 850;
+      font-size: 1.1rem;
+      letter-spacing: .2px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      box-shadow:
+        0 8px 24px #6366f166,
+        inset 0 1px 2px #ffffff80;
+      transform: rotate(-7deg);
+    }
+
+    .brand-mark svg {
+      width: 22px;
+    }
+
+    .code {
+      display: block;
+      margin: 0;
+      font-size: clamp(6rem, 20vw, 10.5rem);
+      line-height: .88;
+      font-weight: 950;
+      letter-spacing: -.075em;
+      direction: ltr;
+      background: linear-gradient(
+        135deg,
+        #fff 5%,
+        #c7d2fe 48%,
+        #818cf8 75%,
+        #38bdf8
+      );
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 10px 34px #6366f155);
+    }
+
+    .orbit {
+      position: relative;
+      width: clamp(138px, 27vw, 190px);
+      height: 26px;
+      margin: 4px auto 25px;
+      border: 1px solid #818cf85c;
+      border-radius: 50%;
+      transform: rotate(-9deg);
+      box-shadow: 0 0 22px #6366f133;
+    }
+
+    .orbit::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 22%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #7dd3fc;
+      box-shadow: 0 0 16px #38bdf8;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      font-weight: 800;
+    }
+
+    .description {
+      max-width: 440px;
+      margin: 13px auto 30px;
+      color: var(--muted);
+      font-size: clamp(.98rem, 2.7vw, 1.08rem);
+      line-height: 1.9;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 23px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-weight: 750;
+      transition:
+        transform .22s ease,
+        box-shadow .22s ease,
+        background .22s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button:focus-visible {
+      outline: 3px solid #7dd3fc;
+      outline-offset: 4px;
+    }
+
+    .button.primary {
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      box-shadow:
+        0 10px 28px #6366f14d,
+        inset 0 1px 2px #ffffff55;
+    }
+
+    .button.primary:hover {
+      box-shadow: 0 15px 38px #6366f177;
+    }
+
+    .button.secondary {
+      color: #e2e8f0;
+      background: #1e293bbf;
+      border: 1px solid var(--line);
+    }
+
+    .button.secondary:hover {
+      background: #334155e6;
+    }
+
+    .button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .hint {
+      margin: 26px 0 0;
+      color: #748198;
+      font-size: .82rem;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 18px;
+      }
+
+      .card {
+        border-radius: 26px;
+      }
+
+      .saturn {
+        left: -38px;
+        transform: rotate(-20deg) scale(.65);
+      }
+
+      .planet.mars {
+        right: -12px;
+        top: 9%;
+      }
+
+      .planet.moon {
+        left: -16px;
+        bottom: 7%;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
