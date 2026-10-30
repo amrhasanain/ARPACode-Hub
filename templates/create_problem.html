@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#080d18">
     <title>Create a problem — ARPACode</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/create_problem.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css') }}">
 </head>
 <body class="create-page">
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -31,7 +32,7 @@
                     <label class="field field-wide" for="problemName"><span class="field-label">Problem title <i>*</i></span><input id="problemName" name="name" type="text" maxlength="120" placeholder="e.g. Sum of Two Numbers" value="{{ form_data.name }}" required><span class="field-hint">Keep it short and easy to remember.</span></label>
                     <label class="field" for="difficulty"><span class="field-label">Difficulty <i>*</i></span><select id="difficulty" name="difficulty" required><option value="" disabled {% if not form_data.difficulty %}selected{% endif %}>Choose a level</option><option value="Easy" {% if form_data.difficulty == 'Easy' %}selected{% endif %}>Easy</option><option value="Medium" {% if form_data.difficulty == 'Medium' %}selected{% endif %}>Medium</option><option value="Hard" {% if form_data.difficulty == 'Hard' %}selected{% endif %}>Hard</option></select><span class="field-hint">Choose the expected skill level.</span></label>
                     <div class="field creator-field"><span class="field-label">Created by</span><div class="creator-value"><span class="creator-avatar">{{ username[:1]|upper }}</span>{{ username }}<span class="verified-mark">✓</span></div><span class="field-hint">This is linked to your account.</span></div>
-                    <label class="field field-wide" for="description"><span class="field-label">Problem statement <i>*</i></span><textarea id="description" name="description" rows="8" maxlength="12000" placeholder="Explain the task, input, output, and any constraints..." required>{{ form_data.description }}</textarea><span class="field-hint"><span id="descriptionCount">{{ form_data.description|length }}</span> / 12,000 characters</span></label>
+                    <label class="field field-wide" for="description"><span class="field-label">Problem statement <i>*</i></span><textarea id="description" name="description" rows="8" maxlength="12000" placeholder="Explain the task, input, output, and any constraints..." required>{{ form_data.description }}</textarea><span class="field-hint"><span id="descriptionCount">{{ form_data.description|length }}</span> / 12,000 characters · Markdown: # heading, **bold**, `code`, - list, ``` code block</span></label>
                 </div>
 
                 <div class="section-divider"></div>
@@ -57,7 +58,7 @@
             <aside class="preview-column">
                 <div class="preview-card">
                     <div class="preview-topline"><span class="preview-dot"></span> LIVE PREVIEW <span class="preview-label">SOLVER VIEW</span></div>
-                    <div class="preview-body"><span class="difficulty-chip" id="previewDifficulty">Difficulty</span><h2 id="previewName">Your problem title</h2><div class="preview-rule"></div><h3><span>⌘</span> Problem statement</h3><p id="previewDescription">Your problem statement will appear here as you write it. Add enough detail to make the challenge clear.</p></div>
+                      <div class="preview-body"><span class="difficulty-chip" id="previewDifficulty">Difficulty</span><h2 id="previewName">Your problem title</h2><div class="preview-rule"></div><h3><span>⌘</span> Problem statement</h3><div id="previewDescription" class="markdown-body">Your problem statement will appear here as you write it. Add enough detail to make the challenge clear.</div></div>
                     <div class="preview-foot"><span class="lock-icon">▣</span><span>Test cases stay private and are only used by the judge.</span></div>
                 </div>
                 <div class="author-note"><span class="note-mark">✦</span><div><strong>Good problems are clear problems.</strong><p>Describe the input and expected output, and include edge cases in your tests.</p></div></div>
@@ -66,5 +67,8 @@
     </main>
     <template id="testCaseTemplate"><article class="test-card" data-test-card><div class="test-card-heading"><div><span class="test-index">TEST</span><strong>Test case</strong></div><button class="remove-test" type="button" data-remove-test aria-label="Remove test case">×</button></div><div class="test-fields"><label class="field"><span class="field-label">Input</span><textarea name="test_input[]" rows="4" placeholder="Input passed to the program"></textarea></label><label class="field"><span class="field-label">Expected output</span><textarea name="test_output[]" rows="4" placeholder="Expected program output"></textarea></label></div></article></template>
     <script src="{{ url_for('static', filename='js/create_problem.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/site.js') }}"></script>
 </body>
 </html>
+
+

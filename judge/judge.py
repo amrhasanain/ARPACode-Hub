@@ -2,7 +2,7 @@ import httpx
 from functools import lru_cache
 
 WANDBOX_URL = "https://wandbox.org/api"
-HTTP_TIMEOUT = 20
+HTTP_TIMEOUT = 90
 
 client = httpx.Client(timeout=HTTP_TIMEOUT)
 

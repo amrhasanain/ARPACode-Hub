@@ -1,5 +1,5 @@
 import httpx
-from flask import Blueprint, render_template, session, redirect, url_for, abort, request
+from flask import Blueprint, current_app, render_template, session, redirect, url_for, abort, request
 from database import get_problem
 from judge import judge
 
@@ -31,6 +31,9 @@ def _submit_(problem_id):
     except judge.JudgeError:
         error_message = "Judge error"
     except httpx.HTTPError:
+        current_app.logger.exception(
+            "Wandbox request failed while judging problem %s", problem_id
+        )
         error_message = "Could not connect to Wandbox"
 
     if "error_message" in locals():

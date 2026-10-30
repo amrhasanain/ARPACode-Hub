@@ -1,7 +1,10 @@
 (() => {
     const deleteForm = document.getElementById("deleteProblemForm");
     deleteForm?.addEventListener("submit", (event) => {
-        const confirmed = window.confirm("Delete this problem and all of its test cases? This cannot be undone.");
+        const message = document.documentElement.lang === "ar"
+            ? "هل تريد حذف هذه المسألة وكل حالات اختبارها؟ لا يمكن التراجع عن ذلك."
+            : "Delete this problem and all of its test cases? This cannot be undone.";
+        const confirmed = window.confirm(message);
         if (!confirmed) event.preventDefault();
     });
     const form = document.getElementById("solutionForm");
@@ -84,7 +87,9 @@
         const source = editor ? editor.getValue() : fallback?.value || "";
         if (!source.trim()) {
             event.preventDefault();
-            showError("Add your solution code before submitting.");
+            showError(document.documentElement.lang === "ar"
+                ? "أضف كود الحل قبل الإرسال."
+                : "Add your solution code before submitting.");
             editor?.focus();
             fallback?.focus();
             return;
@@ -92,7 +97,7 @@
         codeInput.value = source;
         if (submitButton) {
             submitButton.disabled = true;
-            submitButton.querySelector("span:first-child").textContent = "Submitting…";
+            submitButton.querySelector("span:first-child").textContent = document.documentElement.lang === "ar" ? "جارٍ الإرسال…" : "Submitting…";
         }
     });
     form.addEventListener("keydown", (event) => {
@@ -102,4 +107,5 @@
         }
     });
 })();
+
 

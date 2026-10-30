@@ -17,11 +17,89 @@
 
     if (!form) return;
 
+    // A small, local-only Markdown preview: typing never triggers a request.
+    function appendInlineMarkdown(parent, text) {
+        const pattern = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*|_[^_]+_)/g;
+        let cursor = 0;
+        for (const match of text.matchAll(pattern)) {
+            parent.append(document.createTextNode(text.slice(cursor, match.index)));
+            const token = match[0];
+            const node = token.startsWith("**") ? document.createElement("strong")
+                : token.startsWith("`") ? document.createElement("code")
+                : document.createElement("em");
+            node.textContent = token.startsWith("**") ? token.slice(2, -2) : token.slice(1, -1);
+            parent.append(node);
+            cursor = match.index + token.length;
+        }
+        parent.append(document.createTextNode(text.slice(cursor)));
+    }
+
+    function renderLocalMarkdown(source) {
+        previewDescription.replaceChildren();
+        const lines = source.split(/\r?\n/);
+        let paragraph = [];
+        let list = null;
+        let codeLines = null;
+        const flushParagraph = () => {
+            if (!paragraph.length) return;
+            const p = document.createElement("p");
+            appendInlineMarkdown(p, paragraph.join(" "));
+            previewDescription.append(p);
+            paragraph = [];
+        };
+        const closeList = () => { list = null; };
+
+        for (const line of lines) {
+            if (line.trim().startsWith("```")) {
+                flushParagraph(); closeList();
+                if (codeLines) {
+                    const pre = document.createElement("pre");
+                    const code = document.createElement("code");
+                    code.textContent = codeLines.join("\n");
+                    pre.append(code); previewDescription.append(pre); codeLines = null;
+                } else codeLines = [];
+                continue;
+            }
+            if (codeLines) { codeLines.push(line); continue; }
+            if (!line.trim()) { flushParagraph(); closeList(); continue; }
+
+            const heading = line.match(/^\s{0,3}(#{1,6})\s+(.+)$/);
+            const item = line.match(/^\s*([-*+] |\d+[.)] )(.+)$/);
+            const quote = line.match(/^\s*>\s?(.*)$/);
+            if (heading || item || quote || /^\s*---+\s*$/.test(line)) flushParagraph();
+            if (heading) {
+                closeList();
+                const h = document.createElement(`h${heading[1].length}`);
+                appendInlineMarkdown(h, heading[2]); previewDescription.append(h);
+            } else if (item) {
+                const ordered = /^\d/.test(item[1]);
+                const tag = ordered ? "ol" : "ul";
+                if (!list || list.tagName.toLowerCase() !== tag) {
+                    closeList(); list = document.createElement(tag); previewDescription.append(list);
+                }
+                const li = document.createElement("li");
+                appendInlineMarkdown(li, item[2]); list.append(li);
+            } else if (quote) {
+                closeList(); const blockquote = document.createElement("blockquote");
+                appendInlineMarkdown(blockquote, quote[1]); previewDescription.append(blockquote);
+            } else if (/^\s*---+\s*$/.test(line)) {
+                closeList(); previewDescription.append(document.createElement("hr"));
+            } else {
+                closeList(); paragraph.push(line.trim());
+            }
+        }
+        if (codeLines) {
+            const pre = document.createElement("pre"); const code = document.createElement("code");
+            code.textContent = codeLines.join("\n"); pre.append(code); previewDescription.append(pre);
+        }
+        flushParagraph();
+    }
+
     function updatePreview() {
         const title = titleInput.value.trim();
         const description = descriptionInput.value.trim();
         previewName.textContent = title || "Your problem title";
-        previewDescription.textContent = description || "Your problem statement will appear here as you write it. Add enough detail to make the challenge clear.";
+        renderLocalMarkdown(description || "Your problem statement will appear here as you write it. Add enough detail to make the challenge clear.");
         const difficulty = difficultyInput.value;
         previewDifficulty.textContent = difficulty || "Difficulty";
         previewDifficulty.className = "difficulty-chip" + (difficulty ? ` difficulty-${difficulty.toLowerCase()}` : "");
@@ -55,6 +133,7 @@
         testList.append(testTemplate.content.cloneNode(true));
         updateTestCards();
         isDirty = true;
+        document.dispatchEvent(new CustomEvent("arpacode:content-updated"));
         testList.lastElementChild?.querySelector("textarea")?.focus();
     });
 
@@ -83,3 +162,4 @@
     updatePreview();
     updateTestCards();
 })();
+

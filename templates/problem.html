@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#080d18">
     <title>{{ problem_name }} — ARPACode</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/problem.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css') }}">
 </head>
 <body class="problem-page">
     <header class="topbar">
@@ -17,7 +18,7 @@
         <section class="statement-column">
             <div class="breadcrumbs"><a href="{{ url_for('home._home_') }}">Problems</a><span>/</span><span>{{ problem_name }}</span></div>
             <div class="problem-heading"><div class="problem-kicker">CODING CHALLENGE</div><h1>{{ problem_name }}</h1><div class="problem-heading-meta"><span class="difficulty-badge difficulty-{{ problem_difficulty|lower }}"><i></i>{{ problem_difficulty }}</span>{% if creator == username %}<form class="delete-problem-form" id="deleteProblemForm" action="{{ url_for('problem.delete_problem_route', problem_id=problem_id) }}" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="delete-problem-button" type="submit"><span aria-hidden="true">⌫</span> Delete problem</button></form>{% endif %}</div></div>
-            <article class="statement-card"><div class="statement-title"><span class="statement-icon">⌘</span><h2>Problem statement</h2></div><div class="statement-body">{{ problem_description }}</div></article>
+              <article class="statement-card"><div class="statement-title"><span class="statement-icon">⌘</span><h2>Problem statement</h2></div><div class="statement-body markdown-body" id="problemDescription" data-source-language="{{ description_source_language }}" data-translation-url="{{ url_for('problem.translate_problem_description', problem_id=problem_id) }}">{{ problem_description_html }}</div><div class="description-translation-status" id="descriptionTranslationStatus" role="status" aria-live="polite" hidden></div></article>
             <div class="statement-note"><span class="note-icon">✦</span><p>Take your time, think through the edge cases, and submit when you’re ready.</p></div>
         </section>
         <section class="editor-column" aria-label="Code editor">
@@ -37,6 +38,10 @@
     </main>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
     <script src="{{ url_for('static', filename='js/problem.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/problem_description.js') }}"></script>
 </body>
 </html>
+
+
 

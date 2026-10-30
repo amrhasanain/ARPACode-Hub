@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css') }}">
 </head>
 <body>
 
@@ -87,7 +88,7 @@
             <button type="submit" id="submitBtn">إنشاء الحساب</button>
             <p class="footer-hint">
                 <span id="haveAccount">لديك حساب بالفعل؟</span>
-                <a href="/signup" id="loginLink">سجّل الدخول</a>
+                <a href="{{ url_for('login.log_in') }}" id="loginLink">سجّل الدخول</a>
             </p>
         </form>
     </div>
@@ -97,5 +98,7 @@
 
     <!-- إظهار كلمة المرور + الترجمة -->
     
+    <script src="{{ url_for('static', filename='js/site.js') }}"></script>
 </body>
 </html>
+

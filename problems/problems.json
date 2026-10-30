@@ -1,0 +1,278 @@
+[
+  {
+    "id": 1,
+    "name": "Say Hello, World",
+    "difficulty": "Easy",
+    "description": "## Task\n\nPrint `Hello, World` to the terminal.\n\n## Input\n\nNo input is provided.\n\n## Output\n\nPrint `Hello, World` followed by a newline.\n\n## Example\n\n**Input**\n\n```text\n\n```\n\n**Output**\n\n```text\nHello, World\n```",
+    "creator": "TheArch",
+    "tests": [
+      {
+        "input": "",
+        "output": "Hello, World\n"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Say Hello, User",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "## Task\n\nRead a name and greet the user in the format `Hello, name`.\n\n## Input\n\nOne line containing the user's name.\n\n## Output\n\nPrint `Hello, ` followed by the name and a newline.\n\n## Example\n\n**Input**\n\n```text\nprogrammer\n```\n\n**Output**\n\n```text\nHello, programmer\n```",
+    "tests": [
+      {
+        "input": "programmer\n",
+        "output": "Hello, programmer\n"
+      },
+      {
+        "input": "guys\n",
+        "output": "Hello, guys\n"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "A + B",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "## Task\n\nRead two integers, **A** and **B**, and print their sum.\n\n## Input\n\nTwo lines: **A**, then **B**.\n\n## Output\n\nPrint `A + B`.\n\n## Constraints\n\n-10^18 <= A, B <= 10^18\n\n## Example\n\n**Input**\n\n```text\n2\n3\n```\n\n**Output**\n\n```text\n5\n```",
+    "tests": [
+      {
+        "input": "2\n3\n",
+        "output": "5\n"
+      },
+      {
+        "input": "10\n7\n",
+        "output": "17\n"
+      },
+      {
+        "input": "0\n0\n",
+        "output": "0\n"
+      },
+      {
+        "input": "-5\n3\n",
+        "output": "-2\n"
+      },
+      {
+        "input": "1000000000000000000\n1000000000000000000\n",
+        "output": "2000000000000000000\n"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Even or Odd",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "## Task\n\nDetermine whether an integer is even or odd.\n\n## Input\n\nOne integer **N**.\n\n## Output\n\nPrint `Even` if **N** is divisible by 2; otherwise print `Odd`.\n\n## Example\n\n**Input**\n\n```text\n4\n```\n\n**Output**\n\n```text\nEven\n```",
+    "tests": [
+      {
+        "input": "4\n",
+        "output": "Even\n"
+      },
+      {
+        "input": "7\n",
+        "output": "Odd\n"
+      },
+      {
+        "input": "0\n",
+        "output": "Even\n"
+      },
+      {
+        "input": "-3\n",
+        "output": "Odd\n"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Maximum of Three",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "## Task\n\nFind the largest of three integers.\n\n## Input\n\nThree integers, each on its own line.\n\n## Output\n\nPrint the largest integer.\n\n## Example\n\n**Input**\n\n```text\n1\n2\n3\n```\n\n**Output**\n\n```text\n3\n```",
+    "tests": [
+      {
+        "input": "1\n2\n3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "9\n4\n6\n",
+        "output": "9\n"
+      },
+      {
+        "input": "-1\n-5\n-3\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "5\n5\n5\n",
+        "output": "5\n"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Sum from 1 to N",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "## Task\n\nCalculate the sum of the integers from **1** through **N**, inclusive.\n\n## Input\n\nOne integer **N**.\n\n## Output\n\nPrint `1 + 2 + ... + N`.\n\n## Constraints\n\n1 <= N <= 10^9\n\n## Example\n\n**Input**\n\n```text\n1\n```\n\n**Output**\n\n```text\n1\n```",
+    "tests": [
+      {
+        "input": "1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "10\n",
+        "output": "55\n"
+      },
+      {
+        "input": "100\n",
+        "output": "5050\n"
+      },
+      {
+        "input": "1000000000\n",
+        "output": "500000000500000000\n"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Reverse a String",
+    "difficulty": "Medium",
+    "creator": "TheArch",
+    "description": "## Task\n\nReverse the given string.\n\n## Input\n\nOne line containing a string **S** with no spaces.\n\n## Output\n\nPrint **S** in reverse order.\n\n## Example\n\n**Input**\n\n```text\nhello\n```\n\n**Output**\n\n```text\nolleh\n```",
+    "tests": [
+      {
+        "input": "hello\n",
+        "output": "olleh\n"
+      },
+      {
+        "input": "a\n",
+        "output": "a\n"
+      },
+      {
+        "input": "racecar\n",
+        "output": "racecar\n"
+      },
+      {
+        "input": "ARPACode\n",
+        "output": "edoCAPRA\n"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Square of a Number",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "## Task\n\nCalculate the square of integer **N**.\n\n## Input\n\nOne integer **N**.\n\n## Output\n\nPrint `N * N`.\n\n## Constraints\n\n-10^9 <= N <= 10^9\n\n## Example\n\n**Input**\n\n```text\n0\n```\n\n**Output**\n\n```text\n0\n```",
+    "tests": [
+      {
+        "input": "0\n",
+        "output": "0\n"
+      },
+      {
+        "input": "5\n",
+        "output": "25\n"
+      },
+      {
+        "input": "-4\n",
+        "output": "16\n"
+      },
+      {
+        "input": "1000000000\n",
+        "output": "1000000000000000000\n"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Positive, Negative or Zero",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "## Task\n\nClassify an integer as positive, negative, or zero.\n\n## Input\n\nOne integer **N**.\n\n## Output\n\nPrint `Positive` if **N > 0**, `Negative` if **N < 0**, or `Zero` if **N = 0`.\n\n## Example\n\n**Input**\n\n```text\n5\n```\n\n**Output**\n\n```text\nPositive\n```",
+    "tests": [
+      {
+        "input": "5\n",
+        "output": "Positive\n"
+      },
+      {
+        "input": "-3\n",
+        "output": "Negative\n"
+      },
+      {
+        "input": "0\n",
+        "output": "Zero\n"
+      },
+      {
+        "input": "1000000000\n",
+        "output": "Positive\n"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Minimum of Two",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "## Task\n\nFind the smaller of two integers.\n\n## Input\n\nTwo integers, each on its own line.\n\n## Output\n\nPrint the smaller integer. If they are equal, print that value.\n\n## Example\n\n**Input**\n\n```text\n3\n8\n```\n\n**Output**\n\n```text\n3\n```",
+    "tests": [
+      {
+        "input": "3\n8\n",
+        "output": "3\n"
+      },
+      {
+        "input": "10\n-2\n",
+        "output": "-2\n"
+      },
+      {
+        "input": "7\n7\n",
+        "output": "7\n"
+      },
+      {
+        "input": "-5\n-9\n",
+        "output": "-9\n"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Multiplication Table",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "## Task\n\nPrint the multiplication table for **N**, from **1** through **10**, using `N x i = result`, one calculation per line.\n\n## Input\n\nOne integer **N**.\n\n## Output\n\nPrint ten lines, for multipliers **1** through **10**.\n\n## Constraints\n\n1 <= N <= 100\n\n## Example\n\n**Input**\n\n```text\n2\n```\n\n**Output**\n\n```text\n2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\n2 x 4 = 8\n2 x 5 = 10\n2 x 6 = 12\n2 x 7 = 14\n2 x 8 = 16\n2 x 9 = 18\n2 x 10 = 20\n```",
+    "tests": [
+      {
+        "input": "2\n",
+        "output": "2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\n2 x 4 = 8\n2 x 5 = 10\n2 x 6 = 12\n2 x 7 = 14\n2 x 8 = 16\n2 x 9 = 18\n2 x 10 = 20\n"
+      },
+      {
+        "input": "7\n",
+        "output": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70\n"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Sum of Array",
+    "difficulty": "Easy",
+    "creator": "TheArch",
+    "description": "## Task\n\nRead an array of **N** integers and calculate their sum.\n\n## Input\n\nThe first line has **N**; the second has **N** space-separated integers.\n\n## Output\n\nPrint the sum of all array elements.\n\n## Constraints\n\n1 <= N <= 1000\n\n## Example\n\n**Input**\n\n```text\n5\n3 1 4 1 5\n```\n\n**Output**\n\n```text\n14\n```",
+    "tests": [
+      {
+        "input": "5\n3 1 4 1 5\n",
+        "output": "14\n"
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7\n"
+      },
+      {
+        "input": "3\n-2 0 -5\n",
+        "output": "-7\n"
+      },
+      {
+        "input": "4\n9 8 7 6\n",
+        "output": "30\n"
+      }
+    ]
+  }
+]
