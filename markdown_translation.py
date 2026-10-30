@@ -1,6 +1,7 @@
 """Translate Markdown prose while keeping examples and technical tokens intact."""
 
 from functools import lru_cache
+from html import unescape
 import os
 import re
 
@@ -31,16 +32,6 @@ def description_language(text):
     return "ar" if arabic > latin else "en"
 
 
-def _letter_code(number):
-    result = ""
-    while True:
-        number, remainder = divmod(number, 26)
-        result = chr(65 + remainder) + result
-        if number == 0:
-            return result
-        number -= 1
-
-
 def _translate_chunk(text, source, target):
     if not text.strip():
         return text
@@ -59,7 +50,7 @@ def _translate_chunk(text, source, target):
     translated = payload.get("responseData", {}).get("translatedText")
     if not isinstance(translated, str) or not translated:
         raise TranslationError("The translation service returned an empty result")
-    return translated
+    return unescape(translated)
 
 
 def _split_short(text, max_bytes=430):
@@ -81,19 +72,26 @@ def _translate_line(line, source, target):
     prefix_match = re.match(r"^(\s{0,3}(?:#{1,6}\s+|>\s?|[-*+]\s+|\d+[.)]\s+))", line)
     prefix = prefix_match.group(1) if prefix_match else ""
     prose = line[len(prefix):]
-    protected = []
+    def translate_prose(segment):
+        if not segment.strip():
+            return segment
+        leading = segment[:len(segment) - len(segment.lstrip())]
+        trailing = segment[len(segment.rstrip()):]
+        content = segment.strip()
+        translated_chunks = [
+            _translate_chunk(chunk, source, target)
+            for chunk in _split_short(content)
+        ]
+        return leading + " ".join(translated_chunks) + trailing
 
-    def hide(match):
-        marker = f"ZXQKEEP{_letter_code(len(protected))}QXZ"
-        protected.append((marker, match.group(0)))
-        return marker
-
-    safe_prose = _PROTECTED.sub(hide, prose)
-    chunks = _split_short(safe_prose)
-    translated = " ".join(_translate_chunk(chunk, source, target) for chunk in chunks)
-    for marker, original in protected:
-        translated = re.sub(re.escape(marker), lambda _: original, translated, flags=re.IGNORECASE)
-    return prefix + translated
+    pieces = []
+    cursor = 0
+    for match in _PROTECTED.finditer(prose):
+        pieces.append(translate_prose(prose[cursor:match.start()]))
+        pieces.append(match.group(0))
+        cursor = match.end()
+    pieces.append(translate_prose(prose[cursor:]))
+    return prefix + "".join(pieces)
 
 
 @lru_cache(maxsize=256)
