@@ -1,6 +1,13 @@
 (() => {
     const translations = [
         ["YOUR CODING SPACE", "مساحتك للبرمجة"],
+        ["CODING CHALLENGES · OPEN FOR YOU", "تحديات برمجية · ابدأ الآن"],
+        ["Make every idea a", "حوّل كل فكرة إلى"], ["solved problem.", "مسألة تم حلها."],
+        ["Choose a challenge, write your code, and watch your solution come to life.", "اختر تحديًا، اكتب الكود، وشاهد حلك ينجح."],
+        ["Browse challenges", "استكشف التحديات"],
+        ["LIVE WORKSPACE", "مساحة عمل مباشرة"], ["PROBLEM STATEMENT", "وصف المسألة"],
+        ["Sum of Two Numbers", "مجموع عددين"], ["Read two integers and print their sum.", "اقرأ عددين صحيحين واطبع مجموعهما."],
+        ["Example", "مثال"], ["ALL TESTS PASSED", "نجحت كل الاختبارات"], ["PYTHON 3", "بايثون 3"],
         ["Build your next", "ابدأ فكرتك"], ["big idea.", "البرمجية الكبيرة."],
         ["Choose a challenge, write your solution, and keep getting better with every submission.", "اختَر تحديًا، اكتب حلك، وطوّر مهاراتك مع كل محاولة."],
         ["Explore problems", "استكشف المسائل"], ["WELCOME BACK", "أهلًا بعودتك"],

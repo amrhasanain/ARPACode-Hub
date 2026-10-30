@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d18">
     <title>ARPACode — Problem Library</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css', v='home-hero-1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css', v='home-hero-1') }}">
 </head>
 <body class="home-page">
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -21,15 +21,41 @@
     </header>
     <main class="page-wrap">
         {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash-message flash-{{ category }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}
-        <section class="welcome-panel">
-            <div class="welcome-copy">
-                <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CODING SPACE</div>
-                <h1>Build your next<br><span>big idea.</span></h1>
-                <p>Choose a challenge, write your solution, and keep getting better with every submission.</p>
-                <a class="primary-link" href="#problem-library">Explore problems <span aria-hidden="true">↘</span></a>
+        <section class="hero-showcase" aria-labelledby="homeHeroTitle">
+            <div class="hero-glow hero-glow-orange" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-purple" aria-hidden="true"></div>
+            <div class="hero-copy">
+                <div class="hero-badge"><span></span> CODING CHALLENGES · OPEN FOR YOU</div>
+                <h1 id="homeHeroTitle">Make every idea a<br><span>solved problem.</span></h1>
+                <p>Choose a challenge, write your code, and watch your solution come to life.</p>
+                <div class="hero-actions">
+                    <a class="hero-button hero-button-primary" href="#problem-library">Browse challenges <span aria-hidden="true">↘</span></a>
+                    <a class="hero-button hero-button-secondary" href="{{ url_for('create_problem.create_problem_route') }}">Create a problem <span aria-hidden="true">＋</span></a>
+                </div>
             </div>
-            <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div><div class="art-core"><span>&lt;/&gt;</span></div><span class="orbit-point point-one"></span><span class="orbit-point point-two"></span><span class="art-label label-top">THINK</span><span class="art-label label-bottom">BUILD · SOLVE</span></div>
-            <div class="welcome-footer"><span>WELCOME BACK</span><strong>{{ username }}</strong></div>
+            <div class="hero-mockup" aria-label="Preview of the ARPACode coding workspace">
+                <div class="mockup-topbar"><div class="mockup-window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="mockup-address">arpacode.dev <b>/</b> problems <b>/</b> 01</span><span class="mockup-live"><i></i> LIVE WORKSPACE</span></div>
+                <div class="mockup-grid">
+                    <article class="mockup-statement">
+                        <div class="mockup-section-label"><span>01</span> PROBLEM STATEMENT <span class="mockup-level">EASY</span></div>
+                        <h2>Sum of Two Numbers</h2>
+                        <p>Read two integers and print their sum.</p>
+                        <div class="mockup-example"><strong>Example</strong><div><span>Input</span><code>2 3</code></div><div><span>Output</span><code>5</code></div></div>
+                    </article>
+                    <div class="mockup-editor">
+                        <div class="mockup-editor-head"><span><i></i><i></i><i></i> solution.py</span><b>PYTHON 3</b></div>
+                        <div class="mockup-code" aria-label="Example Python solution">
+                            <div><i>01</i><span><b>def</b> solve():</span></div>
+                            <div><i>02</i><span class="code-indent">a, b = <em>map</em>(<em>int</em>, <em>input</em>().split())</span></div>
+                            <div><i>03</i><span class="code-indent"><em>print</em>(a + b)</span></div>
+                            <div><i>04</i><span></span></div>
+                            <div><i>05</i><span><b>solve</b>()</span></div>
+                        </div>
+                        <div class="mockup-run"><span><i></i> ALL TESTS PASSED</span><b>✓</b></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-footnote"><span>✦</span> <span>WELCOME BACK</span>, <strong>{{ username }}</strong></div>
         </section>
         <section class="library-section" id="problem-library">
             <div class="section-heading"><div><div class="eyebrow">THE CHALLENGE BOARD</div><h2>Problem library</h2><p>Find the next problem worth solving.</p></div><div class="problem-total"><strong>{{ problems|length }}</strong><span>challenges<br>available</span></div></div>
@@ -54,7 +80,7 @@
         <footer class="page-footer"><span>© ARPACode</span><span>Made for the joy of solving.</span></footer>
     </main>
     <script src="{{ url_for('static', filename='js/home.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/site.js', v='home-hero-1') }}"></script>
 </body>
 </html>
 
