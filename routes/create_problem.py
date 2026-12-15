@@ -1,6 +1,6 @@
-from flask import Blueprint, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, redirect, render_template, request, session, url_for
 
-from database import add_problem
+from database import add_problem, get_user_role
 
 create_problem_bp = Blueprint("create_problem", __name__)
 ALLOWED_DIFFICULTIES = {"Easy", "Medium", "Hard"}
@@ -11,6 +11,8 @@ MAX_TEST_CASES = 40
 def create_problem_route():
     if "username" not in session:
         return redirect(url_for("login.log_in"))
+    if get_user_role(session["username"]) not in {"super_admin", "contest_admin"}:
+        abort(403)
 
     error = None
     form_data = {

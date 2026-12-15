@@ -16,7 +16,9 @@ def sign_up():
         username = request.form.get("username")
         password = request.form.get("password")
 
-        if not email or not username or not password:
+        if username and username.casefold() == "thearch".casefold():
+            error = "This username is reserved."
+        elif not email or not username or not password:
             error = "Please fill in all fields"
         else:
             db = get_db()
@@ -46,6 +48,11 @@ def sign_up():
                         """,
                         (email, username, password_hash)
                     )
+                    db.execute("""
+                        INSERT INTO user_roles (user_id, role)
+                        SELECT user_id, 'user' FROM users WHERE username = %s
+                        ON CONFLICT (user_id) DO NOTHING
+                    """, (username,))
                     db.commit()
 
                     session["username"] = username

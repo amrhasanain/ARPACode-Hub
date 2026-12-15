@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contests — ARPACode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/contests.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css') }}">
+</head>
+<body class="contest-page">
+    <header class="contest-topbar">
+        <a class="contest-brand" href="{{ url_for('home._home_') }}">ARPA<span>CODE</span></a>
+        <nav><a href="{{ url_for('home._home_') }}">Problems</a><a class="active" href="{{ url_for('contests.contest_list') }}">Contests</a></nav>
+        <div class="contest-actions">
+            {% if role in ['super_admin', 'contest_admin'] %}<a class="button button-primary" href="{{ url_for('contests.create_contest_route') }}">＋ Create contest</a>{% endif %}
+            {% if role == 'super_admin' %}<a class="button" href="{{ url_for('contests.admin_users') }}">Manage admins</a>{% endif %}
+            {% if username %}<span class="signed-user">{{ username }} · {{ role|replace('_', ' ') }}</span>{% else %}<a class="button" href="{{ url_for('login.log_in') }}">Login</a><a class="button" href="{{ url_for('signup.sign_up') }}">Sign up</a>{% endif %}
+        </div>
+    </header>
+    <main class="contest-wrap">
+        <div class="contest-heading"><span class="contest-eyebrow">COMPETE · LEARN · IMPROVE</span><h1>Contests</h1><p>Join a timed challenge and see how you rank.</p></div>
+        {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="notice notice-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+        <section class="contest-grid">
+            {% for contest in contests %}
+            <a class="contest-card" href="{{ url_for('contests.contest_detail', contest_id=contest.id) }}">
+                <div class="contest-card-top"><span class="status-pill status-{{ contest.status|lower }}">{{ contest.status }}</span><span class="contest-id">CONTEST #{{ contest.id }}</span></div>
+                <h2>{{ contest.title }}</h2><p>{{ contest.description or 'A timed programming contest.' }}</p>
+                <div class="contest-card-stats"><span>{{ contest.starts_at_local }} Cairo time</span><span>{{ contest.duration_minutes }} min</span></div>
+                <div class="contest-card-footer"><span>{{ contest.problem_count }} problems · {{ contest.participant_count }} participants</span><b>View contest →</b></div>
+            </a>
+            {% else %}
+            <div class="empty-contests"><h2>No contests yet</h2><p>New contests will appear here when an admin creates one.</p></div>
+            {% endfor %}
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/site.js', v='contest-preferences-1') }}"></script>
+</body>
+</html>

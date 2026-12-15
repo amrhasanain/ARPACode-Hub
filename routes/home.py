@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, session
 from database import get_problems
+from database import get_user_role
 from markdown_utils import markdown_preview_text
 
 home = Blueprint("home", __name__)
@@ -14,4 +15,5 @@ def _home_():
         "home.html",
         problems=problems,
         username=session.get("username"),
+        role=get_user_role(session.get("username")),
     )

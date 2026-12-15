@@ -11,13 +11,13 @@
 <body class="problem-page">
     <header class="topbar">
         <a class="brand" href="{{ url_for('home._home_') }}" aria-label="ARPACode home"><span class="brand-mark">A<span>.</span></span><span class="brand-name">ARPA<span>CODE</span></span></a>
-        <a class="back-link" href="{{ url_for('home._home_') }}"><span aria-hidden="true">←</span> Problem library</a>
+        <a class="back-link" href="{{ url_for('contests.contest_detail', contest_id=contest_id) if contest_id else url_for('home._home_') }}"><span aria-hidden="true">←</span> {{ contest_title if contest_id else 'Problem library' }}</a>
         <div class="workspace-status"><span></span> WORKSPACE READY</div>
     </header>
     <main class="workspace">
         <section class="statement-column">
             <div class="breadcrumbs"><a href="{{ url_for('home._home_') }}">Problems</a><span>/</span><span>{{ problem_name }}</span></div>
-            <div class="problem-heading"><div class="problem-kicker">CODING CHALLENGE</div><h1>{{ problem_name }}</h1><div class="problem-heading-meta"><span class="difficulty-badge difficulty-{{ problem_difficulty|lower }}"><i></i>{{ problem_difficulty }}</span><span class="difficulty-badge">TIME LIMIT · C++ {{ time_limit_seconds }}s · Python {{ time_limit_seconds * 5 }}s / test</span>{% if creator == username %}<form class="delete-problem-form" id="deleteProblemForm" action="{{ url_for('problem.delete_problem_route', problem_id=problem_id) }}" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="delete-problem-button" type="submit"><span aria-hidden="true">⌫</span> Delete problem</button></form>{% endif %}</div></div>
+            <div class="problem-heading"><div class="problem-kicker">CODING CHALLENGE</div><h1>{{ problem_name }}</h1><div class="problem-heading-meta"><span class="difficulty-badge difficulty-{{ problem_difficulty|lower }}"><i></i>{{ problem_difficulty }}</span><span class="difficulty-badge">TIME LIMIT · C++ {{ time_limit_seconds }}s · Python {{ time_limit_seconds * 5 }}s / test</span>{% if creator == username and not contest_id %}<form class="delete-problem-form" id="deleteProblemForm" action="{{ url_for('problem.delete_problem_route', problem_id=problem_id) }}" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="delete-problem-button" type="submit"><span aria-hidden="true">⌫</span> Delete problem</button></form>{% endif %}</div></div>
               <article class="statement-card"><div class="statement-title"><span class="statement-icon">⌘</span><h2>Problem statement</h2></div><div class="statement-body markdown-body" id="problemDescription" data-source-language="{{ description_source_language }}" data-translation-url="{{ url_for('problem.translate_problem_description', problem_id=problem_id) }}">{{ problem_description_html }}</div><div class="description-translation-status" id="descriptionTranslationStatus" role="status" aria-live="polite" hidden></div></article>
             <div class="statement-note"><span class="note-icon">✦</span><p>Take your time, think through the edge cases, and submit when you’re ready.</p></div>
         </section>
@@ -25,6 +25,7 @@
             <div class="editor-card">
                 <div class="editor-heading"><div><div class="editor-kicker">YOUR SOLUTION</div><h2>Code workspace</h2></div><span class="editor-live"><i></i> READY</span></div>
                 <form id="solutionForm" action="{{ request.path }}/submit" method="POST">
+                    {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
                     <div class="editor-toolbar"><label class="language-label" for="language">Language</label><select id="language" name="language"><option value="python">Python 3</option><option value="cpp">C++</option></select><button class="reset-button" type="button" id="resetCode" title="Reset editor content"><span aria-hidden="true">↺</span> Reset</button></div>
                     <div class="editor-frame"><div id="editor" aria-label="Source code editor"></div></div>
                     <input type="hidden" id="code" name="code">

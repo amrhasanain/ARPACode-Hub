@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage admins — ARPACode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/contests.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css') }}">
+</head>
+<body class="contest-page">
+    <header class="contest-topbar"><a class="contest-brand" href="{{ url_for('home._home_') }}">ARPA<span>CODE</span></a><nav><a href="{{ url_for('home._home_') }}">Problems</a><a href="{{ url_for('contests.contest_list') }}">Contests</a></nav><span class="signed-user">{{ username }} · super admin</span></header>
+    <main class="contest-wrap admin-users-wrap">
+        <a class="contest-back" href="{{ url_for('contests.contest_list') }}">← Contests</a>
+        <div class="contest-heading"><span class="contest-eyebrow">ROOT ADMIN · THEARCH</span><h1>Manage contest admins</h1><p>Only TheArch can grant or remove contest admin access.</p></div>
+        {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="notice notice-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+        <form class="add-admin-form contest-panel" method="post" action="{{ url_for('contests.admin_users') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label for="adminUsername">Account username</label><input id="adminUsername" name="username" required placeholder="Enter an existing username"><button class="button button-primary" type="submit">Add contest admin</button></form>
+        <section class="contest-panel admin-list"><div class="panel-heading"><div><span class="contest-eyebrow">AUTHORIZED ACCOUNTS</span><h2>Contest admins</h2></div><span>{{ admins|length }}</span></div>
+            {% for admin in admins %}<div class="admin-row"><div><strong>{{ admin.username }}</strong><small>Added {{ admin.granted_at.strftime('%Y-%m-%d %H:%M UTC') }}</small></div><form method="post" action="{{ url_for('contests.remove_admin_route', user_id=admin.user_id) }}" onsubmit="return confirm('Remove contest admin access from {{ admin.username }}?')"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button button-danger" type="submit">Remove</button></form></div>{% else %}<p class="muted-copy">No additional admins yet.</p>{% endfor %}
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/site.js', v='contest-preferences-1') }}"></script>
+</body>
+</html>

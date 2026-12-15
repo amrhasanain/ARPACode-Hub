@@ -74,6 +74,31 @@
         ["Compilation Error", "خطأ في الترجمة"], ["Judge Error", "خطأ في نظام التحكيم"], ["Executed", "تم التنفيذ"],
         ["Could not connect to Wandbox", "تعذر الاتصال بخدمة التشغيل"], ["Judge error", "خطأ في نظام التحكيم"],
         ["Problem deleted successfully.", "تم حذف المسألة بنجاح."], ["Maximum of 40 test cases reached", "وصلت إلى الحد الأقصى، وهو 40 حالة اختبار."],
+        ["Contests", "المسابقات"], ["Create contest", "إنشاء مسابقة"], ["Manage admins", "إدارة المشرفين"],
+        ["COMPETE · LEARN · IMPROVE", "نافس · تعلّم · تطوّر"], ["Join a timed challenge and see how you rank.", "شارك في تحدٍ بوقت محدد وتابع ترتيبك."],
+        ["No contests yet", "لا توجد مسابقات بعد"], ["New contests will appear here when an admin creates one.", "ستظهر المسابقات هنا عندما ينشئ المشرف مسابقة."],
+        ["problems", "مسائل"], ["participants", "مشاركون"], ["View contest →", "عرض المسابقة ←"],
+        ["All contests", "كل المسابقات"], ["STARTS · CAIRO TIME", "البداية · توقيت القاهرة"], ["DURATION", "المدة"], ["ENDS · CAIRO TIME", "النهاية · توقيت القاهرة"],
+        ["minutes", "دقيقة"], ["CHALLENGE SET", "المسائل"], ["Problems", "المسائل"], ["total", "الإجمالي"],
+        ["Join contest", "انضم للمسابقة"], ["Join before opening problems or submitting solutions.", "انضم قبل فتح المسائل أو إرسال الحلول."],
+        ["Login to join", "سجّل الدخول للانضمام"], ["You need an account to participate.", "تحتاج إلى حساب للمشاركة."],
+        ["You are registered for this contest.", "أنت مسجل في هذه المسابقة."], ["Available during contest", "متاحة أثناء المسابقة"], ["Contest ended", "انتهت المسابقة"],
+        ["Open →", "افتح ←"], ["LIVE RANKING", "الترتيب المباشر"], ["Standings", "الترتيب"], ["players", "لاعبون"],
+        ["Player", "المتسابق"], ["Solved", "حلّ"], ["Score", "النقاط"], ["No participants yet.", "لا يوجد مشاركون بعد."],
+        ["Created by", "أنشأها"], ["You have contest admin access.", "لديك صلاحية إدارة المسابقات."],
+        ["ADMIN WORKSPACE", "لوحة المشرف"], ["Create your problems first, then add their IDs below.", "أنشئ المسائل أولًا، ثم أضف أرقامها بالأسفل."],
+        ["Contest title", "عنوان المسابقة"], ["Description", "الوصف"], ["What should participants know?", "ماذا ينبغي أن يعرف المشاركون؟"],
+        ["Start time", "موعد البداية"], ["Cairo local time", "توقيت القاهرة"], ["Duration", "المدة"], ["minutes, up to 1440", "بالدقائق، حتى 1440"],
+        ["Problem IDs", "أرقام المسائل"], ["Enter IDs separated by commas, spaces, or new lines.", "أدخل الأرقام وافصل بينها بفواصل أو مسافات أو أسطر."],
+        ["Cancel", "إلغاء"], ["Create contest →", "إنشاء المسابقة ←"], ["PROBLEM LIBRARY", "مكتبة المسائل"], ["Available IDs", "الأرقام المتاحة"],
+        ["Create problems before making a contest.", "أنشئ مسائل قبل إنشاء المسابقة."],
+        ["ROOT ADMIN · THEARCH", "المشرف الرئيسي · TheArch"], ["Manage contest admins", "إدارة مشرفي المسابقات"],
+        ["Only TheArch can grant or remove contest admin access.", "TheArch فقط يمكنه إضافة أو إزالة مشرفي المسابقات."],
+        ["Account username", "اسم المستخدم"], ["Enter an existing username", "أدخل اسم مستخدم موجودًا"], ["Add contest admin", "إضافة مشرف مسابقات"],
+        ["AUTHORIZED ACCOUNTS", "الحسابات المخولة"], ["Contest admins", "مشرفو المسابقات"], ["Added", "أُضيف في"], ["Remove", "إزالة"],
+        ["No additional admins yet.", "لا يوجد مشرفون إضافيون بعد."], ["Contest created successfully.", "تم إنشاء المسابقة بنجاح."],
+        ["Contest admin added.", "تمت إضافة مشرف المسابقات."], ["That contest admin could not be found.", "تعذر العثور على مشرف المسابقات."],
+        ["This contest has ended, so registration is closed.", "انتهت المسابقة، لذلك التسجيل مغلق."], ["You are registered for this contest.", "تم تسجيلك في المسابقة."],
     ];
     const enToAr = new Map(translations);
     const arToEn = new Map(translations.map(([en, ar]) => [ar, en]));
@@ -93,6 +118,16 @@
         const trimmed = value.trim();
         if (dictionary.has(trimmed)) return value.replace(trimmed, dictionary.get(trimmed));
         if (dictionary === enToAr) {
+            const contestCounts = trimmed.match(/^(\d+) problems? · (\d+) participants?$/i);
+            if (contestCounts) return `${contestCounts[1]} مسائل · ${contestCounts[2]} مشاركين`;
+            const problemTotal = trimmed.match(/^(\d+) total$/i);
+            if (problemTotal) return `${problemTotal[1]} إجمالي`;
+            const playerCount = trimmed.match(/^(\d+) players?$/i);
+            if (playerCount) return `${playerCount[1]} لاعبًا`;
+            const minuteCount = trimmed.match(/^(\d+) minutes?$/i);
+            if (minuteCount) return `${minuteCount[1]} دقيقة`;
+            const state = { Upcoming: "قادمة", Live: "جارية", Ended: "منتهية" }[trimmed];
+            if (state) return state;
             const caseNumber = trimmed.match(/^Test case\s+(\d+)$/i);
             if (caseNumber) return `حالة اختبار ${caseNumber[1]}`;
             const testLabel = trimmed.match(/^TEST\s+(\d+)$/i);
@@ -103,6 +138,16 @@
             if (problemCard) return `${problemCard[1]} — إعداد ${problemCard[2]} — ${enToAr.get(problemCard[3])}`;
         }
         if (dictionary === arToEn) {
+            const contestCounts = trimmed.match(/^(\d+) مسائل · (\d+) مشاركين$/);
+            if (contestCounts) return `${contestCounts[1]} problems · ${contestCounts[2]} participants`;
+            const problemTotal = trimmed.match(/^(\d+) إجمالي$/);
+            if (problemTotal) return `${problemTotal[1]} total`;
+            const playerCount = trimmed.match(/^(\d+) لاعبًا$/);
+            if (playerCount) return `${playerCount[1]} players`;
+            const minuteCount = trimmed.match(/^(\d+) دقيقة$/);
+            if (minuteCount) return `${minuteCount[1]} minutes`;
+            const state = { "قادمة": "Upcoming", "جارية": "Live", "منتهية": "Ended" }[trimmed];
+            if (state) return state;
             const caseNumber = trimmed.match(/^حالة اختبار\s+(\d+)$/);
             if (caseNumber) return `Test case ${caseNumber[1]}`;
             const testLabel = trimmed.match(/^اختبار\s+(\d+)$/);

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create contest — ARPACode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/contests.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css') }}">
+</head>
+<body class="contest-page">
+    <header class="contest-topbar"><a class="contest-brand" href="{{ url_for('home._home_') }}">ARPA<span>CODE</span></a><nav><a href="{{ url_for('home._home_') }}">Problems</a><a class="active" href="{{ url_for('contests.contest_list') }}">Contests</a></nav><span class="signed-user">{{ username }} · contest admin</span></header>
+    <main class="contest-wrap">
+        <a class="contest-back" href="{{ url_for('contests.contest_list') }}">← All contests</a>
+        <div class="contest-heading"><span class="contest-eyebrow">ADMIN WORKSPACE</span><h1>Create contest</h1><p>Create your problems first, then add their IDs below.</p></div>
+        {% if error %}<div class="notice notice-error" role="alert">{{ error }}</div>{% endif %}
+        <div class="contest-create-grid">
+            <form class="contest-form contest-panel" method="post" action="{{ url_for('contests.create_contest_route') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label>Contest title<input name="title" maxlength="140" value="{{ form_data.title }}" required placeholder="e.g. Weekly Challenge #1"></label>
+                <label>Description<textarea name="description" rows="4" maxlength="2000" placeholder="What should participants know?">{{ form_data.description }}</textarea></label>
+                <div class="form-two-columns"><label>Start time <small>Cairo local time</small><input name="starts_at" type="datetime-local" value="{{ form_data.starts_at }}" required></label><label>Duration <small>minutes, up to 1440</small><input name="duration_minutes" type="number" min="1" max="1440" value="{{ form_data.duration_minutes }}" required></label></div>
+                <label>Problem IDs <small>Enter IDs separated by commas, spaces, or new lines.</small><textarea name="problem_ids" rows="5" required placeholder="1, 4, 8">{{ form_data.problem_ids }}</textarea></label>
+                <div class="contest-form-actions"><a class="button" href="{{ url_for('contests.contest_list') }}">Cancel</a><button class="button button-primary" type="submit">Create contest →</button></div>
+            </form>
+            <aside class="contest-panel available-problems"><div class="panel-heading"><div><span class="contest-eyebrow">PROBLEM LIBRARY</span><h2>Available IDs</h2></div><span>{{ problems|length }}</span></div>
+                {% for problem in problems %}<div class="available-problem"><code>#{{ problem.id }}</code><span>{{ problem.name }}</span><small>{{ problem.difficulty }}</small></div>{% else %}<p class="muted-copy">Create problems before making a contest.</p>{% endfor %}
+            </aside>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='js/site.js', v='contest-preferences-1') }}"></script>
+</body>
+</html>

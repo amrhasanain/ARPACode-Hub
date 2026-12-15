@@ -5,6 +5,7 @@ from routes import home
 from routes import problem
 from routes import submit
 from routes import create_problem
+from routes import contests
 from flask import Flask
 from database import init_db
 from dotenv import load_dotenv
@@ -21,6 +22,7 @@ app.register_blueprint(home.home)
 app.register_blueprint(problem.problem)
 app.register_blueprint(submit.submit)
 app.register_blueprint(create_problem.create_problem_bp)
+app.register_blueprint(contests.contests_bp)
 
 if __name__ == "__main__":
     init_db()

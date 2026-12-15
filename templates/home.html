@@ -15,8 +15,10 @@
         <a class="brand" href="{{ url_for('home._home_') }}" aria-label="ARPACode home">
             <span class="brand-mark">A<span>.</span></span><span class="brand-name">ARPA<span>CODE</span></span>
         </a>
-        <nav class="topbar-nav" aria-label="Main navigation"><a class="nav-link is-active" href="{{ url_for('home._home_') }}">Problems</a></nav>
-        <a class="create-button" href="/create-problem"><span aria-hidden="true">＋</span> Create problem</a>
+        <nav class="topbar-nav" aria-label="Main navigation"><a class="nav-link is-active" href="{{ url_for('home._home_') }}">Problems</a><a class="nav-link" href="{{ url_for('contests.contest_list') }}">Contests</a></nav>
+        {% if role in ['super_admin', 'contest_admin'] %}<a class="create-button" href="{{ url_for('create_problem.create_problem_route') }}"><span aria-hidden="true">＋</span> Create problem</a>{% endif %}
+        {% if role in ['super_admin', 'contest_admin'] %}<a class="create-button" href="{{ url_for('contests.create_contest_route') }}"><span aria-hidden="true">＋</span> Create contest</a>{% endif %}
+        {% if role == 'super_admin' %}<a class="admin-users-link" href="{{ url_for('contests.admin_users') }}">Manage admins</a>{% endif %}
         {% if username %}<div class="user-chip"><span class="user-avatar" aria-hidden="true">{{ username[:1]|upper }}</span><span class="user-name">{{ username }}</span><span class="online-dot" title="Signed in"></span></div>{% else %}<div class="auth-actions"><a class="auth-button auth-login" href="{{ url_for('login.log_in') }}">Login</a><a class="auth-button auth-signup" href="{{ url_for('signup.sign_up') }}">Sign up</a></div>{% endif %}
     </header>
     <main class="page-wrap">
@@ -30,7 +32,8 @@
                 <p>Choose a challenge, write your code, and watch your solution come to life.</p>
                 <div class="hero-actions">
                     <a class="hero-button hero-button-primary" href="#problem-library">Browse challenges <span aria-hidden="true">↘</span></a>
-                    <a class="hero-button hero-button-secondary" href="{{ url_for('create_problem.create_problem_route') }}">Create a problem <span aria-hidden="true">＋</span></a>
+                    {% if role in ['super_admin', 'contest_admin'] %}<a class="hero-button hero-button-secondary" href="{{ url_for('create_problem.create_problem_route') }}">Create a problem <span aria-hidden="true">＋</span></a>{% endif %}
+                    <a class="hero-button hero-button-secondary" href="{{ url_for('contests.contest_list') }}">Browse contests <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <div class="hero-mockup" aria-label="Preview of the ARPACode coding workspace">

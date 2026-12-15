@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ contest.title }} — ARPACode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/contests.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css') }}">
+</head>
+<body class="contest-page">
+    <header class="contest-topbar">
+        <a class="contest-brand" href="{{ url_for('home._home_') }}">ARPA<span>CODE</span></a>
+        <nav><a href="{{ url_for('home._home_') }}">Problems</a><a class="active" href="{{ url_for('contests.contest_list') }}">Contests</a></nav>
+        <div class="contest-actions">{% if username %}<span class="signed-user">{{ username }} · {{ role|replace('_', ' ') }}</span>{% else %}<a class="button" href="{{ url_for('login.log_in') }}">Login</a><a class="button" href="{{ url_for('signup.sign_up') }}">Sign up</a>{% endif %}</div>
+    </header>
+    <main class="contest-wrap">
+        <a class="contest-back" href="{{ url_for('contests.contest_list') }}">← All contests</a>
+        {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="notice notice-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+        <section class="contest-hero">
+            <div><span class="status-pill status-{{ contest.status|lower }}">{{ contest.status }}</span><span class="contest-id">CONTEST #{{ contest.id }}</span><h1>{{ contest.title }}</h1><p>{{ contest.description or 'A timed programming contest.' }}</p></div>
+            <div class="contest-timebox"><span>STARTS · CAIRO TIME</span><strong>{{ starts_at_local }}</strong><span>DURATION</span><strong>{{ contest.duration_minutes }} minutes</strong><span>ENDS · CAIRO TIME</span><strong>{{ ends_at_local }}</strong></div>
+        </section>
+        <div class="contest-columns">
+            <section class="contest-panel">
+                <div class="panel-heading"><div><span class="contest-eyebrow">CHALLENGE SET</span><h2>Problems</h2></div><span>{{ problems|length }} total</span></div>
+                {% if username and not joined and contest.status != 'Ended' %}
+                <form class="join-form" action="{{ url_for('contests.join_contest_route', contest_id=contest.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button button-primary" type="submit">Join contest</button><span>Join before opening problems or submitting solutions.</span></form>
+                {% elif not username %}<div class="join-form"><a class="button button-primary" href="{{ url_for('login.log_in') }}">Login to join</a><span>You need an account to participate.</span></div>{% elif joined %}<div class="joined-note">✓ You are registered for this contest.</div>{% endif %}
+                <div class="contest-problem-list">
+                    {% for problem in problems %}
+                    <div class="contest-problem-row"><span class="problem-position">{{ '%02d'|format(problem.position) }}</span><div class="contest-problem-name"><strong>{{ problem.name }}</strong><small>{{ problem.difficulty }} · {{ problem.points }} points</small></div>{% if joined and contest.status == 'Live' %}<a class="button" href="{{ url_for('contests.contest_problem', contest_id=contest.id, problem_id=problem.id) }}">Open →</a>{% else %}<span class="locked-label">{{ 'Available during contest' if contest.status != 'Ended' else 'Contest ended' }}</span>{% endif %}</div>
+                    {% else %}<p class="muted-copy">This contest has no problems.</p>{% endfor %}
+                </div>
+            </section>
+            <section class="contest-panel standings-panel">
+                <div class="panel-heading"><div><span class="contest-eyebrow">LIVE RANKING</span><h2>Standings</h2></div><span>{{ standings|length }} players</span></div>
+                {% if standings %}<div class="standings-table-wrap"><table class="standings-table"><thead><tr><th>#</th><th>Player</th><th>Solved</th><th>Score</th></tr></thead><tbody>{% for row in standings %}<tr><td>{{ loop.index }}</td><td>{{ row.username }}</td><td>{{ row.solved }}</td><td>{{ row.score }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-standings">No participants yet.</div>{% endif %}
+            </section>
+        </div>
+        {% if role in ['super_admin', 'contest_admin'] %}<p class="contest-owner-note">Created by {{ contest.creator }}. You have contest admin access.</p>{% endif %}
+    </main>
+    <script src="{{ url_for('static', filename='js/site.js', v='contest-preferences-1') }}"></script>
+</body>
+</html>
