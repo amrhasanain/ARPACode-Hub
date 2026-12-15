@@ -97,6 +97,7 @@
         ["Account username", "اسم المستخدم"], ["Enter an existing username", "أدخل اسم مستخدم موجودًا"], ["Add contest admin", "إضافة مشرف مسابقات"],
         ["AUTHORIZED ACCOUNTS", "الحسابات المخولة"], ["Contest admins", "مشرفو المسابقات"], ["Added", "أُضيف في"], ["Remove", "إزالة"],
         ["No additional admins yet.", "لا يوجد مشرفون إضافيون بعد."], ["Contest created successfully.", "تم إنشاء المسابقة بنجاح."],
+        ["Delete contest", "حذف المسابقة"], ["Contest deleted successfully.", "تم حذف المسابقة بنجاح."],
         ["Contest admin added.", "تمت إضافة مشرف المسابقات."], ["That contest admin could not be found.", "تعذر العثور على مشرف المسابقات."],
         ["This contest has ended, so registration is closed.", "انتهت المسابقة، لذلك التسجيل مغلق."], ["You are registered for this contest.", "تم تسجيلك في المسابقة."],
     ];

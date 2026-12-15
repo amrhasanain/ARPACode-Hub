@@ -17,7 +17,14 @@
         <a class="contest-back" href="{{ url_for('contests.contest_list') }}">← All contests</a>
         {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="notice notice-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
         <section class="contest-hero">
-            <div><span class="status-pill status-{{ contest.status|lower }}">{{ contest.status }}</span><span class="contest-id">CONTEST #{{ contest.id }}</span><h1>{{ contest.title }}</h1><p>{{ contest.description or 'A timed programming contest.' }}</p></div>
+            <div><span class="status-pill status-{{ contest.status|lower }}">{{ contest.status }}</span><span class="contest-id">CONTEST #{{ contest.id }}</span><h1>{{ contest.title }}</h1><p>{{ contest.description or 'A timed programming contest.' }}</p>
+                {% if role in ['super_admin', 'contest_admin'] %}
+                <form class="contest-delete-form" method="post" action="{{ url_for('contests.delete_contest_route', contest_id=contest.id) }}" onsubmit="return confirm('Delete this contest and all registrations and submissions? / هل تريد حذف المسابقة وكل التسجيلات والإرسالات؟')">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button class="button button-danger" type="submit">Delete contest</button>
+                </form>
+                {% endif %}
+            </div>
             <div class="contest-timebox"><span>STARTS · CAIRO TIME</span><strong>{{ starts_at_local }}</strong><span>DURATION</span><strong>{{ contest.duration_minutes }} minutes</strong><span>ENDS · CAIRO TIME</span><strong>{{ ends_at_local }}</strong></div>
         </section>
         <div class="contest-columns">

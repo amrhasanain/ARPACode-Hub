@@ -40,6 +40,7 @@ body:not(.home-page):not(.problem-page):not(.result-page):not(.create-page) .spa
 .button-primary{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
 .button-primary:hover{background:var(--accent-hover)!important;color:#fff!important}
 .button-danger{color:#b44d43!important;border-color:#d9aaa2!important}
+.contest-delete-form{margin-top:16px}
 .notice,.joined-note{background:color-mix(in srgb,var(--green) 10%,var(--surface))!important;border-color:color-mix(in srgb,var(--green) 30%,var(--line))!important;color:var(--green)!important}
 .notice-error{background:#fff0ed!important;border-color:#efd0c6!important;color:#994b35!important}
 .status-live{background:color-mix(in srgb,var(--green) 10%,var(--surface))!important;border-color:color-mix(in srgb,var(--green) 35%,var(--line))!important;color:var(--green)!important}

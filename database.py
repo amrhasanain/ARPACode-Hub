@@ -332,6 +332,16 @@ def create_contest(title, description, starts_at, duration_minutes, creator, pro
     return contest_id
 
 
+def delete_contest(contest_id):
+    """Delete a contest; related contest data is removed by foreign-key cascades."""
+    with get_db() as conn:
+        deleted = conn.execute(
+            "DELETE FROM contests WHERE contest_id = %s RETURNING contest_id",
+            (contest_id,),
+        ).fetchone()
+    return deleted is not None
+
+
 def get_contests():
     with get_db() as conn:
         return conn.execute("""

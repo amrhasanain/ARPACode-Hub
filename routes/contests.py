@@ -8,7 +8,7 @@ from flask import (
 )
 
 from database import (
-    add_contest_admin, create_contest, get_contest, get_contest_problems,
+    add_contest_admin, create_contest, delete_contest, get_contest, get_contest_problems,
     get_contest_standings, get_contests, get_problem, get_problems,
     get_user_role, is_contest_participant, is_contest_problem,
     join_contest, list_contest_admins, remove_contest_admin,
@@ -251,6 +251,19 @@ def create_contest_route():
         username=session["username"],
         csrf_token=_csrf_token(),
     )
+
+
+@contests_bp.route("/admin/contests/<int:contest_id>/delete", methods=["POST"])
+def delete_contest_route(contest_id):
+    denied = _require_contest_admin()
+    if denied:
+        return denied
+    if not _check_csrf():
+        abort(400)
+    if not delete_contest(contest_id):
+        abort(404)
+    flash("Contest deleted successfully.", "success")
+    return redirect(url_for("contests.contest_list"))
 
 
 @contests_bp.route("/admin/users", methods=["GET", "POST"])
