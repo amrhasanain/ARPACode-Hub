@@ -17,7 +17,7 @@
         </a>
         <nav class="topbar-nav" aria-label="Main navigation"><a class="nav-link is-active" href="{{ url_for('home._home_') }}">Problems</a></nav>
         <a class="create-button" href="/create-problem"><span aria-hidden="true">＋</span> Create problem</a>
-        <div class="user-chip"><span class="user-avatar" aria-hidden="true">{{ username[:1]|upper }}</span><span class="user-name">{{ username }}</span><span class="online-dot" title="Signed in"></span></div>
+        {% if username %}<div class="user-chip"><span class="user-avatar" aria-hidden="true">{{ username[:1]|upper }}</span><span class="user-name">{{ username }}</span><span class="online-dot" title="Signed in"></span></div>{% else %}<div class="auth-actions"><a class="auth-button auth-login" href="{{ url_for('login.log_in') }}">Login</a><a class="auth-button auth-signup" href="{{ url_for('signup.sign_up') }}">Sign up</a></div>{% endif %}
     </header>
     <main class="page-wrap">
         {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash-message flash-{{ category }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}
@@ -55,7 +55,7 @@
                     </div>
                 </div>
             </div>
-            <div class="hero-footnote"><span>✦</span> <span>WELCOME BACK</span>, <strong>{{ username }}</strong></div>
+            <div class="hero-footnote"><span>✦</span>{% if username %}<span>WELCOME BACK</span>, <strong>{{ username }}</strong>{% else %}<span>START CODING TODAY</span><strong>Browse challenges without an account</strong>{% endif %}</div>
         </section>
         <section class="library-section" id="problem-library">
             <div class="section-heading"><div><div class="eyebrow">THE CHALLENGE BOARD</div><h2>Problem library</h2><p>Find the next problem worth solving.</p></div><div class="problem-total"><strong>{{ problems|length }}</strong><span>challenges<br>available</span></div></div>
