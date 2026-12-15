@@ -153,7 +153,7 @@ def judge(language, code, tests, time_limit_seconds=1.5):
         if verdict not in ("Accepted", "Wrong Answer"):
             item["stderr"] = result.get("stderr", "")
         results.append(item)
-        if verdict in ("Compilation Error", "Judge Error"):
+        if verdict != "Accepted":
             break
 
     verdicts = [item["verdict"] for item in results]
