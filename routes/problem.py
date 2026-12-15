@@ -36,6 +36,7 @@ def problem_route(problem_id):
         problem_id=problem_data["id"],
         problem_name=problem_data["name"],
         problem_difficulty=problem_data["difficulty"],
+        time_limit_seconds=problem_data["time_limit_seconds"],
         problem_description_html=render_markdown(problem_data["description"]),
         description_source_language=description_language(problem_data["description"]),
         creator=problem_data["creator"],

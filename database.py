@@ -1,10 +1,12 @@
 import os
-
+from dotenv import load_dotenv
 import psycopg
 from psycopg.rows import dict_row
 
-
-DATABASE_URL = "postgresql://neondb_owner:npg_DzXWar1xRP6F@ep-cold-bar-b9jhcpzj-pooler.c-7.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+load_dotenv()
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError("Set DATABASE_URL in the environment or .env file")
 
 
 def get_db():
@@ -28,8 +30,15 @@ def init_db():
                 name TEXT NOT NULL,
                 difficulty TEXT NOT NULL,
                 description TEXT NOT NULL,
-                creator TEXT NOT NULL
+                creator TEXT NOT NULL,
+                time_limit_seconds DOUBLE PRECISION NOT NULL DEFAULT 1.5
             )
+        """)
+
+        conn.execute("""
+            ALTER TABLE problems
+            ADD COLUMN IF NOT EXISTS time_limit_seconds
+            DOUBLE PRECISION NOT NULL DEFAULT 1.5
         """)
 
         conn.execute("""
@@ -51,7 +60,8 @@ def get_problems():
                 name,
                 difficulty,
                 description,
-                creator
+                creator,
+                time_limit_seconds
             FROM problems
             ORDER BY problem_id
         """).fetchall()
@@ -67,7 +77,8 @@ def get_problem(problem_id):
                 name,
                 difficulty,
                 description,
-                creator
+                creator,
+                time_limit_seconds
             FROM problems
             WHERE problem_id = %s
         """, (problem_id,)).fetchone()
@@ -86,13 +97,13 @@ def get_problem(problem_id):
     return problem
 
 
-def add_problem(name, difficulty, description, creator, tests):
+def add_problem(name, difficulty, description, creator, tests, time_limit_seconds=1.5):
     with get_db() as conn:
         problem = conn.execute("""
-            INSERT INTO problems (name, difficulty, description, creator)
-            VALUES (%s, %s, %s, %s)
+            INSERT INTO problems (name, difficulty, description, creator, time_limit_seconds)
+            VALUES (%s, %s, %s, %s, %s)
             RETURNING problem_id AS id
-        """, (name, difficulty, description, creator)).fetchone()
+        """, (name, difficulty, description, creator, time_limit_seconds)).fetchone()
 
         problem_id = problem["id"]
 

@@ -19,7 +19,12 @@ def _submit_(problem_id):
     tests = problem_data["tests"]
 
     try:
-        result = judge.judge(language, code, tests)
+        result = judge.judge(
+            language,
+            code,
+            tests,
+            time_limit_seconds=problem_data["time_limit_seconds"],
+        )
     except ValueError as error:
         return render_template(
             "submit.html",
@@ -32,9 +37,9 @@ def _submit_(problem_id):
         error_message = "Judge error"
     except httpx.HTTPError:
         current_app.logger.exception(
-            "Wandbox request failed while judging problem %s", problem_id
+            "Judge service request failed while judging problem %s", problem_id
         )
-        error_message = "Could not connect to Wandbox"
+        error_message = "Could not connect to the judge service"
 
     if "error_message" in locals():
         return render_template(
@@ -51,4 +56,5 @@ def _submit_(problem_id):
         verdict=result["verdict"],
         passed=result["passed"],
         total=result["total"],
+        test_results=result["tests"],
     )

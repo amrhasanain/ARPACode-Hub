@@ -1,4 +1,5 @@
 Flask
+python-dotenv
 psycopg[binary]
 argon2-cffi
 httpx

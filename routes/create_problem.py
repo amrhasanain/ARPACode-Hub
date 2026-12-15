@@ -17,6 +17,7 @@ def create_problem_route():
         "name": "",
         "difficulty": "",
         "description": "",
+        "time_limit_seconds": "1.5",
     }
     test_cases = [{"input": "", "output": ""}]
 
@@ -25,11 +26,19 @@ def create_problem_route():
             "name": request.form.get("name", "").strip(),
             "difficulty": request.form.get("difficulty", "").strip(),
             "description": request.form.get("description", "").strip(),
+            "time_limit_seconds": request.form.get("time_limit_seconds", "1.5").strip(),
         }
         inputs = request.form.getlist("test_input[]")
         outputs = request.form.getlist("test_output[]")
 
-        if len(inputs) != len(outputs):
+        try:
+            time_limit_seconds = float(form_data["time_limit_seconds"])
+        except ValueError:
+            time_limit_seconds = 0
+
+        if not 0.1 <= time_limit_seconds <= 3:
+            error = "Base time limit must be between 0.1 and 3 seconds."
+        elif len(inputs) != len(outputs):
             error = "Each test case needs both an input and an expected output."
         elif not form_data["name"] or not form_data["description"]:
             error = "Add a title and problem description before saving."
@@ -50,6 +59,7 @@ def create_problem_route():
                 description=form_data["description"],
                 creator=session["username"],
                 tests=test_cases,
+                time_limit_seconds=time_limit_seconds,
             )
             return redirect(
                 url_for("problem.problem_route", problem_id=problem_id)

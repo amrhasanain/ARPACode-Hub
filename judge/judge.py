@@ -1,9 +1,15 @@
-import httpx
+import os
+import re
+import time
 from functools import lru_cache
 
-WANDBOX_URL = "https://wandbox.org/api"
-HTTP_TIMEOUT = 90
+import httpx
 
+
+JUDGE0_URL = os.getenv("JUDGE0_URL", "https://ce.judge0.com").rstrip("/")
+HTTP_TIMEOUT = 90
+POLL_INTERVAL = 0.5
+LANGUAGE_TIME_MULTIPLIERS = {"cpp": 1, "python": 5}
 client = httpx.Client(timeout=HTTP_TIMEOUT)
 
 
@@ -12,183 +18,161 @@ class JudgeError(Exception):
 
 
 @lru_cache(maxsize=1)
-def get_compilers():
-    response = client.get(f"{WANDBOX_URL}/list.json")
+def get_languages():
+    response = client.get(f"{JUDGE0_URL}/languages")
     response.raise_for_status()
     return response.json()
 
 
-def get_compiler(language):
-    compilers = get_compilers()
-
+def get_language_id(language):
+    languages = get_languages()
     if language == "python":
         candidates = [
-            compiler
-            for compiler in compilers
-            if compiler.get("language", "").lower() == "python"
-            and "cpython-" in compiler.get("name", "").lower()
-            and "head" not in compiler.get("name", "").lower()
+            item for item in languages
+            if re.search(r"\bpython\s*\(?\s*3\b", item.get("name", "").lower())
         ]
-
     elif language == "cpp":
-        candidates = [
-            compiler
-            for compiler in compilers
-            if compiler.get("language", "").lower() in ("c++", "cpp")
-            and compiler.get("name", "").lower().startswith(("gcc", "g++"))
-            and "head" not in compiler.get("name", "").lower()
-        ]
-
+        candidates = [item for item in languages if item.get("name", "").startswith("C++")]
     else:
         raise ValueError("Language must be 'python' or 'cpp'")
 
     if not candidates:
-        raise JudgeError(f"No stable compiler found for {language}")
-
-    return candidates[0]["name"]
+        raise JudgeError(f"Judge0 does not currently provide a {language} compiler")
+    return candidates[0]["id"]
 
 
 def normalize_output(output):
-    output = output.replace("\r\n", "\n").replace("\r", "\n")
+    output = (output or "").replace("\r\n", "\n").replace("\r", "\n")
     return "\n".join(line.rstrip() for line in output.split("\n")).strip()
 
 
-def run(language, code, stdin=""):
+def _wait_for_result(data):
+    deadline = time.monotonic() + HTTP_TIMEOUT
+    while data.get("status", {}).get("id") in (None, 1, 2) and data.get("token"):
+        if time.monotonic() >= deadline:
+            raise JudgeError("Judge0 took too long to finish the submission")
+        time.sleep(POLL_INTERVAL)
+        response = client.get(
+            f"{JUDGE0_URL}/submissions/{data['token']}",
+            params={"base64_encoded": "false", "fields": "*"},
+        )
+        response.raise_for_status()
+        data = response.json()
+    return data
+
+
+def run(language, code, stdin="", time_limit_seconds=1.5):
     if language not in ("python", "cpp"):
         raise ValueError("Language must be 'python' or 'cpp'")
-
     if not isinstance(code, str) or not code.strip():
         raise ValueError("Code cannot be empty")
-
     if not isinstance(stdin, str):
         raise ValueError("stdin must be a string")
+    if not 0.1 <= float(time_limit_seconds) <= 3:
+        raise ValueError("Base time limit must be between 0.1 and 3 seconds")
 
-    compiler = get_compiler(language)
+    effective_time_limit = (
+        float(time_limit_seconds) * LANGUAGE_TIME_MULTIPLIERS[language]
+    )
 
+    payload = {
+        "language_id": get_language_id(language),
+        "source_code": code,
+        "stdin": stdin,
+        "cpu_time_limit": effective_time_limit,
+        # Apply the same cap to wall time so sleeping programs cannot evade the limit.
+        "wall_time_limit": effective_time_limit,
+        "cpu_extra_time": 0,
+        "enable_network": False,
+    }
     response = client.post(
-        f"{WANDBOX_URL}/compile.json",
-        json={
-            "compiler": compiler,
-            "code": code,
-            "stdin": stdin,
-            "save": False,
-        },
+        f"{JUDGE0_URL}/submissions",
+        params={"base64_encoded": "false", "wait": "true"},
+        json=payload,
     )
     response.raise_for_status()
-    data = response.json()
+    data = _wait_for_result(response.json())
+    status = data.get("status", {})
+    status_id = status.get("id")
+    stdout = data.get("stdout") or ""
+    stderr = data.get("stderr") or ""
+    compile_output = data.get("compile_output") or ""
 
-    compiler_error = data.get("compiler_error") or ""
-    compiler_message = data.get("compiler_message") or ""
-    compiler_output = data.get("compiler_output") or ""
-
-    stdout = data.get("program_output") or ""
-    stderr = data.get("program_error") or ""
-    exit_code = data.get("exitCode")
-    signal = data.get("signal")
-
-    if compiler_error or compiler_message:
-        return {
-            "verdict": "Compilation Error",
-            "stdout": "",
-            "stderr": compiler_error or compiler_message,
-            "compiler": compiler,
-        }
-
-    if exit_code not in (None, 0, "0") or signal:
-        return {
-            "verdict": "Runtime Error",
-            "stdout": stdout,
-            "stderr": stderr or compiler_output,
-            "compiler": compiler,
-        }
-
-    if exit_code is None and stderr:
-        return {
-            "verdict": "Runtime Error",
-            "stdout": stdout,
-            "stderr": stderr,
-            "compiler": compiler,
-        }
-
+    verdict_by_status = {
+        3: "Executed",
+        4: "Wrong Answer",
+        5: "Time Limit Exceeded",
+        6: "Compilation Error",
+        7: "Runtime Error",
+        8: "Judge Error",
+        9: "Runtime Error",
+        10: "Runtime Error",
+        11: "Runtime Error",
+        12: "Runtime Error",
+        13: "Judge Error",
+        14: "Judge Error",
+    }
+    verdict = verdict_by_status.get(status_id, "Judge Error")
     return {
-        "verdict": "Executed",
+        "verdict": verdict,
         "stdout": stdout,
-        "stderr": stderr,
-        "exit_code": exit_code,
-        "compiler": compiler,
+        "stderr": stderr or compile_output or data.get("message") or "",
+        "time": data.get("time"),
+        "memory": data.get("memory"),
+        "status_description": status.get("description", ""),
     }
 
 
-def judge(language, code, tests):
+def judge(language, code, tests, time_limit_seconds=1.5):
+    if language not in LANGUAGE_TIME_MULTIPLIERS:
+        raise ValueError("Language must be 'python' or 'cpp'")
     if not isinstance(tests, list) or not tests:
         raise ValueError("Provide at least one test")
 
     results = []
-
     for index, test in enumerate(tests, start=1):
         if not isinstance(test, dict):
             raise ValueError("Each test must be a dictionary")
-
         test_input = test.get("input", "")
         expected = test.get("output")
+        if not isinstance(test_input, str) or not isinstance(expected, str):
+            raise ValueError("Test input and output must be strings")
 
-        if not isinstance(test_input, str):
-            raise ValueError("Test input must be a string")
-
-        if not isinstance(expected, str):
-            raise ValueError("Test output must be a string")
-
-        result = run(language, code, test_input)
+        result = run(language, code, test_input, time_limit_seconds)
         verdict = result["verdict"]
-
-        item = {
-            "test": index,
-            "verdict": verdict,
-        }
-
         if verdict == "Executed":
-            actual_output = normalize_output(result["stdout"])
-            expected_output = normalize_output(expected)
-
-            item["verdict"] = (
+            verdict = (
                 "Accepted"
-                if actual_output == expected_output
+                if normalize_output(result["stdout"]) == normalize_output(expected)
                 else "Wrong Answer"
             )
-        else:
+
+        item = {"test": index, "verdict": verdict}
+        if result.get("time") is not None:
+            item["time"] = result["time"]
+        if verdict not in ("Accepted", "Wrong Answer"):
             item["stderr"] = result.get("stderr", "")
-
         results.append(item)
-
         if verdict in ("Compilation Error", "Judge Error"):
             break
 
     verdicts = [item["verdict"] for item in results]
-    all_passed = (
-        len(results) == len(tests)
-        and all(verdict == "Accepted" for verdict in verdicts)
-    )
-
-    if all_passed:
+    if len(results) == len(tests) and all(v == "Accepted" for v in verdicts):
         overall_verdict = "Accepted"
-    elif "Compilation Error" in verdicts:
-        overall_verdict = "Compilation Error"
-    elif "Judge Error" in verdicts:
-        overall_verdict = "Judge Error"
-    elif "Runtime Error" in verdicts:
-        overall_verdict = "Runtime Error"
-    elif "Wrong Answer" in verdicts:
-        overall_verdict = "Wrong Answer"
     else:
-        overall_verdict = "Judge Error"
+        priority = (
+            "Compilation Error",
+            "Judge Error",
+            "Time Limit Exceeded",
+            "Runtime Error",
+            "Wrong Answer",
+        )
+        overall_verdict = next((v for v in priority if v in verdicts), "Judge Error")
 
     return {
         "verdict": overall_verdict,
-        "all_passed": all_passed,
-        "passed": sum(
-            item["verdict"] == "Accepted"
-            for item in results
-        ),
+        "all_passed": overall_verdict == "Accepted",
+        "passed": sum(item["verdict"] == "Accepted" for item in results),
         "total": len(tests),
         "tests": results,
     }

@@ -29,6 +29,7 @@
                 <div class="score-copy"><span class="score-caption">TEST CASES PASSED</span><strong>{{ passed }} <span>/ {{ total }}</span></strong><p>{% if accepted %}Every test passed. Your solution is looking good.{% else %}Review your approach and give it another try.{% endif %}</p></div>
             </div>
             <div class="progress-track"><span id="progressBar"></span></div>
+            {% if test_results %}<div class="case-results" aria-label="Test results">{% for item in test_results %}<div class="case-result {{ 'case-passed' if item.verdict == 'Accepted' else 'case-failed' }}"><span>Test {{ item.test }}</span><strong>{{ item.verdict }}</strong>{% if item.time is defined %}<small>{{ item.time }} s</small>{% endif %}</div>{% endfor %}</div>{% endif %}
             <div class="result-actions"><a class="secondary-button" href="{{ request.path.replace('/submit', '') }}">Try again <span aria-hidden="true">↻</span></a><a class="primary-button" href="{{ url_for('home._home_') }}">Back to problems <span aria-hidden="true">→</span></a></div>
         </section>
         <p class="result-footnote"><span>⌘</span> Every submission is another step forward.</p>
