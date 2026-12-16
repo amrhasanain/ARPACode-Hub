@@ -26,4 +26,3 @@ ARPACode is a coding practice platform where users can browse programming proble
 - Judge0 for code execution
 - HTML, CSS, and JavaScript
 
-# You 
