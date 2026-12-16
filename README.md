@@ -8,21 +8,30 @@
 ![Judge0](https://img.shields.io/badge/Judge0-2F855A?style=for-the-badge)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 
-ARPACode is a coding practice platform where users can browse programming problems, write solutions in Python or C++, and submit them for judging.
+ARPACode is a coding practice platform where users can browse programming problems, write solutions in Python or C++, and submit them for automatic judging.
+
+## Project Scale
+
+This is the largest project I have built so far.
+
+- 47 source files across Python, JavaScript, CSS, and HTML
+- 5,323 lines across those files
+- 27 Git commits across all branches
 
 ## Features
 
-- Browse and search coding problems
+- Browse and search programming problems
 - Create problems with Markdown descriptions and test cases
-- Submit solutions in Python or C++
-- Automatic judging with per-test time limits
+- Set problems to public or hidden
+- Join timed programming contests
+- Submit Python and C++ solutions for automatic judging
+- View contest standings
 - User registration and login
-- PostgreSQL database
+- Role-based contest administration
 
 ## Tech Stack
 
 - Python and Flask
 - PostgreSQL with psycopg
 - Judge0 for code execution
-- HTML, CSS, and JavaScript
-
+- HTML, CSS, and Vanilla JavaScript
