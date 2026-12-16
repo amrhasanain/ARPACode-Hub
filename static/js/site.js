@@ -99,6 +99,16 @@
         ["No additional admins yet.", "لا يوجد مشرفون إضافيون بعد."], ["Contest created successfully.", "تم إنشاء المسابقة بنجاح."],
         ["Delete contest", "حذف المسابقة"], ["Contest deleted successfully.", "تم حذف المسابقة بنجاح."],
         ["Contest admin added.", "تمت إضافة مشرف المسابقات."], ["That contest admin could not be found.", "تعذر العثور على مشرف المسابقات."],
+        ["Problem visibility", "ظهور المسألة"], ["Public", "عامة"], ["Hidden", "مخفية"],
+        ["Hidden — contest use", "مخفية — للمسابقة"], ["Hidden problems are only visible to you and admins until published.", "المسائل المخفية لا تظهر إلا لك وللمشرفين حتى نشرها."],
+        ["Choose a valid problem visibility.", "اختر حالة ظهور صحيحة للمسألة."],
+        ["Publish problem", "نشر المسألة"], ["Make hidden", "إخفاء المسألة"], ["Make public", "اجعلها عامة"],
+        ["Hidden problem", "مسألة مخفية"], ["Details appear when the contest starts.", "ستظهر التفاصيل عند بدء المسابقة."],
+        ["This problem is attached to a future contest and cannot be published yet.", "هذه المسألة مرتبطة بمسابقة قادمة، ولا يمكن نشرها الآن."],
+        ["This problem is also assigned to a contest that has not started.", "هذه المسألة مضافة أيضًا إلى مسابقة لم تبدأ بعد."],
+        ["A contest problem can only be published after the contest starts.", "لا يمكن نشر مسألة المسابقة إلا بعد بدايتها."],
+        ["Problem is now public.", "أصبحت المسألة عامة."], ["Problem is now hidden.", "أصبحت المسألة مخفية."],
+        ["This problem is attached to a contest. A contest admin must delete that contest before the problem can be deleted.", "هذه المسألة مرتبطة بمسابقة. يجب على مشرف المسابقات حذفها أولًا قبل حذف المسألة."],
         ["This contest has ended, so registration is closed.", "انتهت المسابقة، لذلك التسجيل مغلق."], ["You are registered for this contest.", "تم تسجيلك في المسابقة."],
     ];
     const enToAr = new Map(translations);

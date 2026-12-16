@@ -12,6 +12,7 @@ from database import (
     get_contest_standings, get_contests, get_problem, get_problems,
     get_user_role, is_contest_participant, is_contest_problem,
     join_contest, list_contest_admins, remove_contest_admin,
+    set_problem_visibility,
     save_contest_submission,
 )
 from judge import judge
@@ -135,6 +136,16 @@ def contest_problem(contest_id, problem_id):
         problem_description_html=render_markdown(problem["description"]),
         description_source_language=description_language(problem["description"]),
         creator=problem["creator"],
+        visibility=problem["visibility"],
+        can_manage_visibility=(
+            problem["creator"] == session["username"]
+            or get_user_role(session["username"]) in {"super_admin", "contest_admin"}
+        ),
+        description_translation_url=url_for(
+            "problem.translate_problem_description",
+            problem_id=problem_id,
+            contest_id=contest_id,
+        ),
         username=session["username"],
         csrf_token=_csrf_token(),
         contest_id=contest_id,
@@ -247,10 +258,44 @@ def create_contest_route():
         "contest_create.html",
         form_data=form_data,
         error=error,
-        problems=get_problems(),
+        problems=get_problems(include_hidden=True),
         username=session["username"],
         csrf_token=_csrf_token(),
     )
+
+
+@contests_bp.route(
+    "/admin/contests/<int:contest_id>/problems/<int:problem_id>/publish",
+    methods=["POST"],
+)
+def publish_contest_problem(contest_id, problem_id):
+    login_redirect = _require_login()
+    if login_redirect:
+        return login_redirect
+    if not _check_csrf():
+        abort(400)
+
+    contest = get_contest(contest_id)
+    problem = get_problem(problem_id)
+    if contest is None or problem is None or not is_contest_problem(contest_id, problem_id):
+        abort(404)
+    role = get_user_role(session["username"])
+    if problem["creator"] != session["username"] and role not in {
+        "super_admin", "contest_admin",
+    }:
+        abort(403)
+    if contest["status"] != "Live":
+        flash("A contest problem can only be published after the contest starts.", "error")
+        return redirect(url_for("contests.contest_detail", contest_id=contest_id))
+
+    result = set_problem_visibility(problem_id, "public", session["username"])
+    if result == "contest_not_started":
+        flash("This problem is also assigned to a contest that has not started.", "error")
+    elif result != "updated":
+        abort(404 if result == "not_found" else 403)
+    else:
+        flash("Problem is now public.", "success")
+    return redirect(url_for("contests.contest_detail", contest_id=contest_id))
 
 
 @contests_bp.route("/admin/contests/<int:contest_id>/delete", methods=["POST"])

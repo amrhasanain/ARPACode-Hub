@@ -23,7 +23,7 @@
                 <div class="contest-form-actions"><a class="button" href="{{ url_for('contests.contest_list') }}">Cancel</a><button class="button button-primary" type="submit">Create contest →</button></div>
             </form>
             <aside class="contest-panel available-problems"><div class="panel-heading"><div><span class="contest-eyebrow">PROBLEM LIBRARY</span><h2>Available IDs</h2></div><span>{{ problems|length }}</span></div>
-                {% for problem in problems %}<div class="available-problem"><code>#{{ problem.id }}</code><span>{{ problem.name }}</span><small>{{ problem.difficulty }}</small></div>{% else %}<p class="muted-copy">Create problems before making a contest.</p>{% endfor %}
+                {% for problem in problems %}<div class="available-problem"><code>#{{ problem.id }}</code><span>{{ problem.name }}</span><small>{{ problem.difficulty }}</small><small>{{ problem.visibility|title }}</small></div>{% else %}<p class="muted-copy">Create problems before making a contest.</p>{% endfor %}
             </aside>
         </div>
     </main>

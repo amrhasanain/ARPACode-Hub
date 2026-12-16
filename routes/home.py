@@ -8,12 +8,13 @@ home = Blueprint("home", __name__)
 @home.route("/")
 @home.route("/home")
 def _home_():
-    problems = get_problems()
+    username = session.get("username")
+    problems = get_problems(username=username)
     for problem in problems:
         problem["description_preview"] = markdown_preview_text(problem["description"])
     return render_template(
         "home.html",
         problems=problems,
-        username=session.get("username"),
-        role=get_user_role(session.get("username")),
+        username=username,
+        role=get_user_role(username),
     )

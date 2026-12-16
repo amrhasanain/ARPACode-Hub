@@ -31,7 +31,9 @@ def init_db():
                 difficulty TEXT NOT NULL,
                 description TEXT NOT NULL,
                 creator TEXT NOT NULL,
-                time_limit_seconds DOUBLE PRECISION NOT NULL DEFAULT 1.5
+                time_limit_seconds DOUBLE PRECISION NOT NULL DEFAULT 1.5,
+                visibility TEXT NOT NULL DEFAULT 'public'
+                    CHECK (visibility IN ('public', 'hidden'))
             )
         """)
 
@@ -39,6 +41,12 @@ def init_db():
             ALTER TABLE problems
             ADD COLUMN IF NOT EXISTS time_limit_seconds
             DOUBLE PRECISION NOT NULL DEFAULT 1.5
+        """)
+
+        conn.execute("""
+            ALTER TABLE problems
+            ADD COLUMN IF NOT EXISTS visibility TEXT NOT NULL DEFAULT 'public'
+                CHECK (visibility IN ('public', 'hidden'))
         """)
 
         conn.execute("""
@@ -135,19 +143,23 @@ def init_db():
         """)
 
 
-def get_problems():
+def get_problems(username=None, include_hidden=False):
     with get_db() as conn:
-        rows = conn.execute("""
+        visibility_filter = "" if include_hidden else "WHERE visibility = 'public' OR creator = %s"
+        params = () if include_hidden else (username,)
+        rows = conn.execute(f"""
             SELECT
                 problem_id AS id,
                 name,
                 difficulty,
                 description,
                 creator,
-                time_limit_seconds
+                time_limit_seconds,
+                visibility
             FROM problems
+            {visibility_filter}
             ORDER BY problem_id
-        """).fetchall()
+        """, params).fetchall()
 
     return rows
 
@@ -161,7 +173,8 @@ def get_problem(problem_id):
                 difficulty,
                 description,
                 creator,
-                time_limit_seconds
+                time_limit_seconds,
+                visibility
             FROM problems
             WHERE problem_id = %s
         """, (problem_id,)).fetchone()
@@ -180,13 +193,21 @@ def get_problem(problem_id):
     return problem
 
 
-def add_problem(name, difficulty, description, creator, tests, time_limit_seconds=1.5):
+def add_problem(
+    name, difficulty, description, creator, tests,
+    time_limit_seconds=1.5, visibility="public",
+):
+    if visibility not in {"public", "hidden"}:
+        raise ValueError("Problem visibility must be public or hidden.")
     with get_db() as conn:
         problem = conn.execute("""
-            INSERT INTO problems (name, difficulty, description, creator, time_limit_seconds)
-            VALUES (%s, %s, %s, %s, %s)
+            INSERT INTO problems
+                (name, difficulty, description, creator, time_limit_seconds, visibility)
+            VALUES (%s, %s, %s, %s, %s, %s)
             RETURNING problem_id AS id
-        """, (name, difficulty, description, creator, time_limit_seconds)).fetchone()
+        """, (
+            name, difficulty, description, creator, time_limit_seconds, visibility,
+        )).fetchone()
 
         problem_id = problem["id"]
 
@@ -198,19 +219,68 @@ def add_problem(name, difficulty, description, creator, tests, time_limit_second
 
     return problem_id
 
-def delete_problem(problem_id, creator):
-    """Delete a problem only when the requester is its creator."""
-    with get_db() as conn:
-        deleted = conn.execute(
-            """
-            DELETE FROM problems
-            WHERE problem_id = %s AND creator = %s
-            RETURNING problem_id
-            """,
-            (problem_id, creator),
-        ).fetchone()
 
-    return deleted is not None
+def set_problem_visibility(problem_id, visibility, username):
+    """Change a problem's visibility for its creator or a contest admin."""
+    if visibility not in {"public", "hidden"}:
+        return "invalid_visibility"
+
+    with get_db() as conn:
+        problem = conn.execute("""
+            SELECT p.creator,
+                   EXISTS (
+                       SELECT 1
+                       FROM contest_problems cp
+                       JOIN contests c ON c.contest_id = cp.contest_id
+                       WHERE cp.problem_id = p.problem_id AND c.starts_at > NOW()
+                   ) AS has_upcoming_contest,
+                   COALESCE(r.role, 'user') AS role
+            FROM problems p
+            LEFT JOIN users u ON u.username = %s
+            LEFT JOIN user_roles r ON r.user_id = u.user_id
+            WHERE p.problem_id = %s
+        """, (username, problem_id)).fetchone()
+        if problem is None:
+            return "not_found"
+        if problem["creator"] != username and problem["role"] not in {
+            "super_admin", "contest_admin",
+        }:
+            return "forbidden"
+        if visibility == "public" and problem["has_upcoming_contest"]:
+            return "contest_not_started"
+
+        conn.execute(
+            "UPDATE problems SET visibility = %s WHERE problem_id = %s",
+            (visibility, problem_id),
+        )
+    return "updated"
+
+def delete_problem(problem_id, creator):
+    """Delete an unassigned problem owned by creator; preserve contest references."""
+    try:
+        with get_db() as conn:
+            owned = conn.execute(
+                "SELECT 1 FROM problems WHERE problem_id = %s AND creator = %s",
+                (problem_id, creator),
+            ).fetchone()
+            if owned is None:
+                return "not_found"
+
+            assigned = conn.execute(
+                "SELECT 1 FROM contest_problems WHERE problem_id = %s LIMIT 1",
+                (problem_id,),
+            ).fetchone()
+            if assigned is not None:
+                return "in_use"
+
+            deleted = conn.execute(
+                "DELETE FROM problems WHERE problem_id = %s AND creator = %s RETURNING problem_id",
+                (problem_id, creator),
+            ).fetchone()
+        return "deleted" if deleted is not None else "not_found"
+    except psycopg.errors.ForeignKeyViolation:
+        # A contest may have linked this problem between the check and DELETE.
+        return "in_use"
 
 
 def get_user_role(username):
@@ -382,7 +452,7 @@ def get_contest(contest_id):
 def get_contest_problems(contest_id):
     with get_db() as conn:
         return conn.execute("""
-            SELECT p.problem_id AS id, p.name, p.difficulty,
+            SELECT p.problem_id AS id, p.name, p.difficulty, p.visibility, p.creator,
                    cp.points, cp.position, p.time_limit_seconds
             FROM contest_problems cp
             JOIN problems p ON p.problem_id = cp.problem_id

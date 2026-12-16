@@ -1,6 +1,6 @@
 import httpx
 from flask import Blueprint, current_app, render_template, session, redirect, url_for, abort, request
-from database import get_problem
+from database import get_problem, get_user_role
 from judge import judge
 
 submit = Blueprint("submit", __name__)
@@ -12,6 +12,12 @@ def _submit_(problem_id):
 
     problem_data = get_problem(problem_id)
     if problem_data is None:
+        abort(404)
+    if (
+        problem_data["visibility"] == "hidden"
+        and problem_data["creator"] != session["username"]
+        and get_user_role(session["username"]) not in {"super_admin", "contest_admin"}
+    ):
         abort(404)
 
     language = request.form.get("language", "")

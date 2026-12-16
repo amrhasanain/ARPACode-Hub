@@ -70,7 +70,7 @@
             <div class="problem-grid" id="problemGrid">
                 {% for problem in problems %}
                 <a class="problem-card" href="{{ url_for('problem.problem_route', problem_id=problem.id) }}" data-difficulty="{{ problem.difficulty|lower }}" data-search="{{ (problem.name ~ ' ' ~ problem.creator ~ ' ' ~ problem.difficulty)|lower }}">
-                    <div class="card-topline"><span class="problem-number">#{{ '%02d'|format(problem.id) }}</span><span class="difficulty-badge difficulty-{{ problem.difficulty|lower }}"><span></span>{{ problem.difficulty }}</span></div>
+                    <div class="card-topline"><span class="problem-number">#{{ '%02d'|format(problem.id) }}</span>{% if problem.visibility == 'hidden' %}<span class="visibility-badge">Hidden</span>{% endif %}<span class="difficulty-badge difficulty-{{ problem.difficulty|lower }}"><span></span>{{ problem.difficulty }}</span></div>
                     <div class="card-content"><h3>{{ problem.name }}</h3><p>{{ problem.description_preview|truncate(116, true, '…') }}</p></div>
                     <div class="card-bottomline"><span class="creator"><span class="creator-icon">✦</span> {{ problem.creator }}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
                 </a>

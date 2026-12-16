@@ -18,6 +18,7 @@ def create_problem_route():
         "difficulty": "",
         "description": "",
         "time_limit_seconds": "1.5",
+        "visibility": "public",
     }
     test_cases = [{"input": "", "output": ""}]
 
@@ -27,6 +28,7 @@ def create_problem_route():
             "difficulty": request.form.get("difficulty", "").strip(),
             "description": request.form.get("description", "").strip(),
             "time_limit_seconds": request.form.get("time_limit_seconds", "1.5").strip(),
+            "visibility": request.form.get("visibility", "public").strip(),
         }
         inputs = request.form.getlist("test_input[]")
         outputs = request.form.getlist("test_output[]")
@@ -38,6 +40,8 @@ def create_problem_route():
 
         if not 0.1 <= time_limit_seconds <= 3:
             error = "Base time limit must be between 0.1 and 3 seconds."
+        elif form_data["visibility"] not in {"public", "hidden"}:
+            error = "Choose a valid problem visibility."
         elif len(inputs) != len(outputs):
             error = "Each test case needs both an input and an expected output."
         elif not form_data["name"] or not form_data["description"]:
@@ -60,6 +64,7 @@ def create_problem_route():
                 creator=session["username"],
                 tests=test_cases,
                 time_limit_seconds=time_limit_seconds,
+                visibility=form_data["visibility"],
             )
             return redirect(
                 url_for("problem.problem_route", problem_id=problem_id)
