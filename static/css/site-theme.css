@@ -44,6 +44,16 @@ body:not(.home-page):not(.problem-page):not(.result-page):not(.create-page) .spa
 .contest-problem-row form{margin:0}
 .visibility-badge{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--accent)!important;font-size:9px;font-weight:700;line-height:1.3}
 .visibility-form{display:inline-flex;margin:0}
+.visibility-action-button{min-height:36px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 3px 10px rgba(30,25,18,.06);transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
+.visibility-action-button.is-publish{border-color:color-mix(in srgb,var(--green) 38%,var(--line));background:color-mix(in srgb,var(--green) 12%,var(--surface));color:var(--green)!important}
+.visibility-action-button.is-hide{border-color:color-mix(in srgb,var(--accent) 32%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--accent)!important}
+.visibility-action-button:hover{transform:translateY(-1px);box-shadow:0 6px 15px rgba(30,25,18,.12)}
+.visibility-action-button.is-publish:hover{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--surface))}
+.visibility-action-button.is-hide:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.visibility-action-button:active{transform:translateY(0)}
+.visibility-action-icon{width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,currentColor 13%,transparent);font-size:13px;line-height:1}
+.contest-problem-row .visibility-action-button{min-height:32px;padding:0 10px;font-size:9px}
+@media(prefers-reduced-motion:reduce){.visibility-action-button{transition:none}.visibility-action-button:hover,.visibility-action-button:active{transform:none}}
 .problem-page .flash-message{grid-column:1/-1;margin:0 0 4px;padding:11px 14px;border:1px solid color-mix(in srgb,var(--green) 35%,var(--line));border-radius:9px;background:color-mix(in srgb,var(--green) 10%,var(--surface));color:var(--green)}
 .problem-page .flash-error{border-color:#d9aaa2;background:#fff0ed;color:#994b35}
 .notice,.joined-note{background:color-mix(in srgb,var(--green) 10%,var(--surface))!important;border-color:color-mix(in srgb,var(--green) 30%,var(--line))!important;color:var(--green)!important}
