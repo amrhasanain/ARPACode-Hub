@@ -1,3 +1,5 @@
+<div align="center">
+
 # ARPACode
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
@@ -14,7 +16,9 @@
 ![Source files](https://img.shields.io/badge/Source_files-47-blue?style=flat)
 ![Lines of code](https://img.shields.io/badge/Lines_of_code-4%2C979-blue?style=flat)
 
-[Visit ARPACode](https://arpacode.up.railway.app/home)
+<h2><a href="https://arpacode.up.railway.app/home">Visit ARPACode</a></h2>
+
+</div>
 
 ARPACode is a coding practice platform where users can browse programming problems, write solutions in Python or C++, and submit them for automatic judging.
 
@@ -23,7 +27,7 @@ ARPACode is a coding practice platform where users can browse programming proble
 This is the largest project I have built so far.
 
 - 47 source files across Python, JavaScript, CSS, and HTML
-- 5,525 lines across those files
+- 4,979 lines across those files
 - 29 Git commits across all branches
 
 ## Features
