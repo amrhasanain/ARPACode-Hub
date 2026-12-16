@@ -15,13 +15,14 @@ ARPACode is a coding practice platform where users can browse programming proble
 This is the largest project I have built so far.
 
 - 47 source files across Python, JavaScript, CSS, and HTML
-- 5,323 lines across those files
+- 5,525 lines across those files
 - 27 Git commits across all branches
 
 ## Features
 
 - Browse and search programming problems
 - Create problems with Markdown descriptions and test cases
+- Edit problems, including their statements, tests, time limits, and visibility
 - Set problems to public or hidden
 - Join timed programming contests
 - Submit Python and C++ solutions for automatic judging

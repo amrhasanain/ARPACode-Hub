@@ -109,6 +109,11 @@
         ["A contest problem can only be published after the contest starts.", "لا يمكن نشر مسألة المسابقة إلا بعد بدايتها."],
         ["Problem is now public.", "أصبحت المسألة عامة."], ["Problem is now hidden.", "أصبحت المسألة مخفية."],
         ["This problem is attached to a contest. A contest admin must delete that contest before the problem can be deleted.", "هذه المسألة مرتبطة بمسابقة. يجب على مشرف المسابقات حذفها أولًا قبل حذف المسألة."],
+        ["Edit problem", "تعديل المسألة"], ["Edit", "تعديل"], ["EDIT CHALLENGE", "تعديل التحدي"],
+        ["Update the statement, tests, time limit, or visibility.", "عدّل وصف المسألة أو الاختبارات أو المهلة أو حالة الظهور."],
+        ["Save changes", "حفظ التعديلات"], ["Problem updated successfully.", "تم تحديث المسألة بنجاح."],
+        ["A problem cannot be edited while its contest is live.", "لا يمكن تعديل المسألة أثناء جريان المسابقة."],
+        ["Keep this problem hidden until its contest starts.", "أبقِ المسألة مخفية حتى تبدأ المسابقة."],
         ["This contest has ended, so registration is closed.", "انتهت المسابقة، لذلك التسجيل مغلق."], ["You are registered for this contest.", "تم تسجيلك في المسابقة."],
     ];
     const enToAr = new Map(translations);

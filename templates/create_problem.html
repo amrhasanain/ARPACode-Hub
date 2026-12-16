@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d18">
-    <title>Create a problem — ARPACode</title>
+    <title>{{ 'Edit problem' if editing else 'Create a problem' }} — ARPACode</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/create_problem.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css') }}">
 </head>
@@ -19,14 +19,15 @@
 
     <main class="page-wrap">
         <div class="page-heading">
-            <div class="breadcrumbs"><a href="{{ url_for('home._home_') }}">Problems</a><span>/</span><span>Create</span></div>
-            <div class="heading-row"><div><div class="eyebrow"><span></span> CHALLENGE WORKSHOP</div><h1>Create a problem</h1><p>Craft a clear challenge and give it the test cases it deserves.</p></div><div class="step-indicator"><span class="step-number">01</span><span>NEW CHALLENGE</span></div></div>
+            <div class="breadcrumbs"><a href="{{ url_for('home._home_') }}">Problems</a><span>/</span><span>{{ 'Edit' if editing else 'Create' }}</span></div>
+            <div class="heading-row"><div><div class="eyebrow"><span></span> CHALLENGE WORKSHOP</div><h1>{{ 'Edit problem' if editing else 'Create a problem' }}</h1><p>{{ 'Update the statement, tests, time limit, or visibility.' if editing else 'Craft a clear challenge and give it the test cases it deserves.' }}</p></div><div class="step-indicator"><span class="step-number">{{ '02' if editing else '01' }}</span><span>{{ 'EDIT CHALLENGE' if editing else 'NEW CHALLENGE' }}</span></div></div>
         </div>
 
         {% if error %}<div class="error-banner" role="alert"><span class="error-icon">!</span><span>{{ error }}</span></div>{% endif %}
 
         <div class="editorial-layout">
-            <form class="form-card" action="{{ url_for('create_problem.create_problem_route') }}" method="POST" id="problemForm">
+            <form class="form-card" action="{{ form_action }}" method="POST" id="problemForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                 <div class="form-section-heading"><span class="section-number">01</span><div><h2>Problem details</h2><p>Start with the information solvers will see.</p></div></div>
                 <div class="field-grid">
                     <label class="field field-wide" for="problemName"><span class="field-label">Problem title <i>*</i></span><input id="problemName" name="name" type="text" maxlength="120" placeholder="e.g. Sum of Two Numbers" value="{{ form_data.name }}" required><span class="field-hint">Keep it short and easy to remember.</span></label>
@@ -54,7 +55,7 @@
                     <button class="add-test-button" type="button" id="addTest"><span>＋</span> Add another test case</button>
                 </section>
 
-                <div class="form-actions"><a class="cancel-button" href="{{ url_for('home._home_') }}">Cancel</a><button class="save-button" type="submit"><span>Save problem</span><span aria-hidden="true">→</span></button></div>
+                <div class="form-actions"><a class="cancel-button" href="{{ url_for('problem.problem_route', problem_id=problem_id) if editing else url_for('home._home_') }}">Cancel</a><button class="save-button" type="submit"><span>{{ 'Save changes' if editing else 'Save problem' }}</span><span aria-hidden="true">→</span></button></div>
             </form>
 
             <aside class="preview-column">

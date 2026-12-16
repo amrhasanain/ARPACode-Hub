@@ -141,6 +141,7 @@ def contest_problem(contest_id, problem_id):
             problem["creator"] == session["username"]
             or get_user_role(session["username"]) in {"super_admin", "contest_admin"}
         ),
+        can_edit_problem=False,
         description_translation_url=url_for(
             "problem.translate_problem_description",
             problem_id=problem_id,

@@ -5,7 +5,8 @@ from flask import Blueprint, abort, current_app, flash, jsonify, redirect, rende
 
 from database import (
     delete_problem, get_contest, get_problem, get_user_role,
-    is_contest_participant, is_contest_problem, set_problem_visibility,
+    is_contest_participant, is_contest_problem, is_problem_in_live_contest,
+    set_problem_visibility,
 )
 from markdown_utils import render_markdown
 from markdown_translation import TranslationError, description_language, translate_markdown
@@ -52,6 +53,13 @@ def problem_route(problem_id):
         csrf_token = secrets.token_urlsafe(32)
         session["_csrf_token"] = csrf_token
 
+    role = get_user_role(session["username"])
+    can_manage_problem = (
+        problem_data["creator"] == session["username"]
+        or role in {"super_admin", "contest_admin"}
+    )
+    contest_is_live = is_problem_in_live_contest(problem_id)
+
     return render_template(
         "problem.html",
         problem_id=problem_data["id"],
@@ -63,10 +71,8 @@ def problem_route(problem_id):
         creator=problem_data["creator"],
         visibility=problem_data["visibility"],
         username=session["username"],
-        can_manage_visibility=(
-            problem_data["creator"] == session["username"]
-            or get_user_role(session["username"]) in {"super_admin", "contest_admin"}
-        ),
+        can_manage_visibility=can_manage_problem,
+        can_edit_problem=can_manage_problem and not contest_is_live,
         description_translation_url=url_for(
             "problem.translate_problem_description", problem_id=problem_id
         ),

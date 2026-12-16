@@ -220,6 +220,74 @@ def add_problem(
     return problem_id
 
 
+def update_problem(
+    problem_id, name, difficulty, description, actor, tests,
+    time_limit_seconds=1.5, visibility="public",
+):
+    if visibility not in {"public", "hidden"}:
+        return "invalid_visibility"
+
+    with get_db() as conn:
+        access = conn.execute("""
+            SELECT p.creator,
+                   COALESCE(r.role, 'user') AS role,
+                   EXISTS (
+                       SELECT 1 FROM contest_problems cp
+                       JOIN contests c ON c.contest_id = cp.contest_id
+                       WHERE cp.problem_id = p.problem_id
+                         AND NOW() >= c.starts_at
+                         AND NOW() < c.starts_at + c.duration_minutes * INTERVAL '1 minute'
+                   ) AS contest_live,
+                   EXISTS (
+                       SELECT 1 FROM contest_problems cp
+                       JOIN contests c ON c.contest_id = cp.contest_id
+                       WHERE cp.problem_id = p.problem_id AND c.starts_at > NOW()
+                   ) AS contest_upcoming
+            FROM problems p
+            LEFT JOIN users u ON u.username = %s
+            LEFT JOIN user_roles r ON r.user_id = u.user_id
+            WHERE p.problem_id = %s
+        """, (actor, problem_id)).fetchone()
+        if access is None:
+            return "not_found"
+        if access["creator"] != actor and access["role"] not in {
+            "super_admin", "contest_admin",
+        }:
+            return "forbidden"
+        if access["contest_live"]:
+            return "contest_live"
+        if visibility == "public" and access["contest_upcoming"]:
+            return "contest_not_started"
+
+        conn.execute("""
+            UPDATE problems
+            SET name = %s, difficulty = %s, description = %s,
+                time_limit_seconds = %s, visibility = %s
+            WHERE problem_id = %s
+        """, (name, difficulty, description, time_limit_seconds, visibility, problem_id))
+        conn.execute("DELETE FROM problem_tests WHERE problem_id = %s", (problem_id,))
+        for test in tests:
+            conn.execute("""
+                INSERT INTO problem_tests (problem_id, input, expected_output)
+                VALUES (%s, %s, %s)
+            """, (problem_id, test["input"], test["output"]))
+    return "updated"
+
+
+def is_problem_in_live_contest(problem_id):
+    with get_db() as conn:
+        row = conn.execute("""
+            SELECT EXISTS (
+                SELECT 1 FROM contest_problems cp
+                JOIN contests c ON c.contest_id = cp.contest_id
+                WHERE cp.problem_id = %s
+                  AND NOW() >= c.starts_at
+                  AND NOW() < c.starts_at + c.duration_minutes * INTERVAL '1 minute'
+            ) AS is_live
+        """, (problem_id,)).fetchone()
+    return bool(row and row["is_live"])
+
+
 def set_problem_visibility(problem_id, visibility, username):
     """Change a problem's visibility for its creator or a contest admin."""
     if visibility not in {"public", "hidden"}:
