@@ -7,6 +7,12 @@
 ![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![Judge0](https://img.shields.io/badge/Judge0-2F855A?style=flat)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat&logo=c%2B%2B&logoColor=white)
+![psycopg](https://img.shields.io/badge/psycopg-336791?style=flat&logo=postgresql&logoColor=white)
+![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat&logo=markdown&logoColor=white)
+![Railway](https://img.shields.io/badge/Deployed_on-Railway-0B0D0E?style=flat&logo=railway&logoColor=white)
+![Source files](https://img.shields.io/badge/Source_files-47-blue?style=flat)
+![Lines of code](https://img.shields.io/badge/Lines_of_code-4%2C979-blue?style=flat)
 
 [Visit ARPACode](https://arpacode.up.railway.app/home)
 
