@@ -2,19 +2,23 @@
 
 # ARPACode
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![Judge0](https://img.shields.io/badge/Judge0-2F855A?style=flat)
-![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat&logo=c%2B%2B&logoColor=white)
-![psycopg](https://img.shields.io/badge/psycopg-336791?style=flat&logo=postgresql&logoColor=white)
-![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat&logo=markdown&logoColor=white)
-![Railway](https://img.shields.io/badge/Deployed_on-Railway-0B0D0E?style=flat&logo=railway&logoColor=white)
-![Source files](https://img.shields.io/badge/Source_files-47-blue?style=flat)
-![Lines of code](https://img.shields.io/badge/Lines_of_code-4%2C979-blue?style=flat)
+
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Judge0](https://img.shields.io/badge/Judge0-2F855A?style=flat)](https://judge0.com/)
+[![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat&logo=c%2B%2B&logoColor=white)](https://isocpp.org/)
+[![psycopg](https://img.shields.io/badge/psycopg-336791?style=flat&logo=postgresql&logoColor=white)](https://www.psycopg.org/)
+[![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat&logo=markdown&logoColor=white)](https://commonmark.org/)
+[![Railway](https://img.shields.io/badge/Deployed_on-Railway-0B0D0E?style=flat&logo=railway&logoColor=white)](https://arpacode.up.railway.app/home)
+[![Source files](https://img.shields.io/badge/Source_files-47-blue?style=flat)](https://github.com/amrhasanain/ARPACode-Hub)
+[![Lines of code](https://img.shields.io/badge/Lines_of_code-4%2C979-blue?style=flat)](https://github.com/amrhasanain/ARPACode-Hub)
+[![Neon](https://img.shields.io/badge/Neon-PostgreSQL-00E599?style=flat&logo=neon&logoColor=black)](https://neon.tech/)
+
+
 
 <h2><a href="https://arpacode.up.railway.app/home">Visit ARPACode</a></h2>
 
