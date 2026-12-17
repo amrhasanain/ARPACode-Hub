@@ -32,7 +32,7 @@ This is the largest project I have built so far.
 
 - 47 source files across Python, JavaScript, CSS, and HTML
 - 4,979 lines across those files
-- 29 Git commits across all branches
+- 36 Git commits across all branches
 
 ## Features
 
