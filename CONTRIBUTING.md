@@ -20,4 +20,4 @@ Look for issues labeled `good first issue`.
 
 ## Guidelines
 - Keep changes small and focused
-- Test your changes before submitting
+- Test your changes before submitting 
