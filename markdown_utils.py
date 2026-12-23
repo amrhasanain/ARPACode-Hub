@@ -1,6 +1,8 @@
 """Render user-authored problem descriptions as safe Markdown HTML."""
 
 from html.parser import HTMLParser
+from html import escape, unescape
+import re
 
 import bleach
 import markdown
@@ -20,10 +22,26 @@ _ALLOWED_ATTRIBUTES = {
     "td": ["align"],
 }
 
+_MATH_OR_CODE = re.compile(
+    r"```[^\n]*\n[\s\S]*?```|~~~[^\n]*\n[\s\S]*?~~~|`+[^`\n]*`+|"
+    r"\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|(?<!\\)\$(?!\$)[^$\n]+?\$"
+)
+
 
 def render_markdown(source):
+    math = []
+
+    def protect(match):
+        value = match.group(0)
+        if value.startswith(("`", "~~~")):
+            return value
+        marker = f"ARPAMATHPLACEHOLDER{len(math)}END"
+        math.append(value)
+        return marker
+
+    source = _MATH_OR_CODE.sub(protect, source or "")
     rendered = markdown.markdown(
-        source or "",
+        source,
         extensions=["fenced_code", "tables", "sane_lists"],
     )
     safe_html = bleach.clean(
@@ -33,6 +51,8 @@ def render_markdown(source):
         protocols={"http", "https", "mailto"},
         strip=True,
     )
+    for index, expression in enumerate(math):
+        safe_html = safe_html.replace(f"ARPAMATHPLACEHOLDER{index}END", escape(expression))
     return Markup(safe_html)
 
 

@@ -21,11 +21,16 @@
 
     // A small, local-only Markdown preview: typing never triggers a request.
     function appendInlineMarkdown(parent, text) {
-        const pattern = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*|_[^_]+_)/g;
+        const pattern = /(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]+\$|\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*|_[^_]+_)/g;
         let cursor = 0;
         for (const match of text.matchAll(pattern)) {
             parent.append(document.createTextNode(text.slice(cursor, match.index)));
             const token = match[0];
+            if (token.startsWith("\\(") || token.startsWith("\\[") || token.startsWith("$")) {
+                parent.append(document.createTextNode(token));
+                cursor = match.index + token.length;
+                continue;
+            }
             const node = token.startsWith("**") ? document.createElement("strong")
                 : token.startsWith("`") ? document.createElement("code")
                 : document.createElement("em");
@@ -95,6 +100,7 @@
             code.textContent = codeLines.join("\n"); pre.append(code); previewDescription.append(pre);
         }
         flushParagraph();
+        document.dispatchEvent(new CustomEvent("arpacode:math-updated"));
     }
 
     function updatePreview() {

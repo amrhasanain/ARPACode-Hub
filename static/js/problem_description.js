@@ -75,6 +75,7 @@
             description.innerHTML = translated;
             description.setAttribute("dir", "rtl");
             description.setAttribute("lang", "ar");
+            document.dispatchEvent(new CustomEvent("arpacode:math-updated"));
             originalButton.hidden = false;
             message(status, "");
         } catch (error) {
@@ -88,6 +89,7 @@
         description.innerHTML = original;
         description.removeAttribute("dir");
         description.removeAttribute("lang");
+        document.dispatchEvent(new CustomEvent("arpacode:math-updated"));
         originalButton.hidden = true;
         message(status, "");
     });
