@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <title>JSON test case format — ARPACode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/create_problem.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/json_format_help.css') }}">
+</head>
+<body class="create-page json-help-page">
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home._home_') }}" aria-label="ARPACode home"><span class="brand-mark">A<span>.</span></span><span class="brand-name">ARPA<span>CODE</span></span></a>
+        <a class="back-link" href="{{ url_for('create_problem.create_problem_route') }}"><span aria-hidden="true">←</span> Create problem</a>
+        {% if username %}<div class="user-chip"><span class="user-avatar">{{ username[:1]|upper }}</span><span>{{ username }}</span></div>{% endif %}
+    </header>
+
+    <main class="json-help-wrap">
+        <div class="breadcrumbs"><a href="{{ url_for('home._home_') }}">Problems</a><span>/</span><a href="{{ url_for('create_problem.create_problem_route') }}">Create</a><span>/</span><span>JSON format</span></div>
+        <section class="json-help-card">
+            <div class="eyebrow"><span></span> TEST CASE IMPORT</div>
+            <h1>JSON file format</h1>
+            <p class="json-help-intro">Put each test case under a numbered key. Each case needs input and output strings.</p>
+
+            <div class="json-example-heading">
+                <div><span class="section-number">JSON</span><div><h2>Example file</h2><p>Save this file with a .json extension, then upload it in the test cases section.</p></div></div>
+                <button class="json-copy-button" id="copyJsonExample" type="button"><span aria-hidden="true">▢</span> Copy example</button>
+            </div>
+            <pre class="json-example"><code id="jsonExampleCode">{
+  "1": {
+    "input": "1\n2",
+    "output": "3"
+  },
+  "2": {
+    "input": "4\n2",
+    "output": "6"
+  }
+}</code></pre>
+            <div class="json-example-status-row"><span class="json-copy-status" id="jsonCopyStatus" role="status" aria-live="polite"></span><span>Maximum 100 test cases · JSON file up to 1 MB</span></div>
+
+            <div class="json-rules">
+                <h2>Format rules</h2>
+                <ul>
+                    <li>Use numbered keys such as 1, 2, and 3.</li>
+                    <li>Each test case needs input and output values, both as strings.</li>
+                    <li>Write line breaks inside a string as \n.</li>
+                    <li>Do not add a comma after the final test case.</li>
+                </ul>
+            </div>
+
+            <div class="json-help-actions">
+                <a class="json-back-button" href="{{ url_for('create_problem.create_problem_route') }}"><span>Back to problem editor</span><span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/json_format_help.js') }}"></script>
+</body>
+</html>

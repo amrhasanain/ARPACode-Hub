@@ -118,9 +118,9 @@
             removeButton.disabled = cards.length === 1;
             removeButton.setAttribute("aria-label", `Remove test case ${index + 1}`);
         });
-        addTestButton.disabled = cards.length >= 40;
-        addTestButton.innerHTML = cards.length >= 40
-            ? "Maximum of 40 test cases reached"
+        addTestButton.disabled = cards.length >= 100;
+        addTestButton.innerHTML = cards.length >= 100
+            ? "Maximum of 100 test cases reached"
             : '<span>＋</span> Add another test case';
     }
 
@@ -161,7 +161,7 @@
 
             const keys = Object.keys(parsed);
             if (!keys.length) throw new Error("The JSON file contains no test cases.");
-            if (keys.length > 40) throw new Error("A maximum of 40 test cases is allowed.");
+            if (keys.length > 100) throw new Error("A maximum of 100 test cases is allowed.");
             if (!keys.every((key) => /^\d+$/.test(key))) {
                 throw new Error('Each test case key must be a number, such as "1" or "2".');
             }

@@ -22,6 +22,18 @@
         ["No matching problems", "لا توجد مسائل مطابقة"], ["Try another search term or difficulty.", "جرّب كلمة بحث أو مستوى صعوبة آخر."],
         ["Clear filters", "مسح عوامل التصفية"], ["Made for the joy of solving.", "صُنع لمحبي حل المسائل."],
         ["Create problem", "إنشاء مسألة"], ["Problems", "المسائل"],
+        ["TEST CASE IMPORT", "استيراد حالات الاختبار"], ["JSON file format", "تنسيق ملف JSON"],
+        ["JSON format", "تنسيق JSON"], ["Create", "إنشاء"], ["Breadcrumb", "مسار التنقل"],
+        ["Put each test case under a numbered key. Each case needs input and output strings.", "ضع كل حالة اختبار تحت مفتاح مرقّم، وأضف نص المدخلات والمخرجات لكل حالة."],
+        ["Example file", "ملف مثال"], ["Save this file with a .json extension, then upload it in the test cases section.", "احفظ الملف بامتداد JSON، ثم ارفعه في قسم حالات الاختبار."],
+        ["Copy example", "نسخ المثال"], ["Copied", "تم النسخ"], ["Copy was blocked by the browser", "منع المتصفح النسخ"],
+        ["Maximum 100 test cases · JSON file up to 1 MB", "الحد الأقصى 100 حالة اختبار · حجم ملف JSON حتى 1 ميجابايت"],
+        ["Format rules", "قواعد التنسيق"], ["Use numbered keys such as 1, 2, and 3.", "استخدم مفاتيح مرقّمة مثل 1 و2 و3."],
+        ["Each test case needs input and output values, both as strings.", "تحتاج كل حالة اختبار إلى قيمتين نصيتين للمدخلات والمخرجات."],
+        ["Write line breaks inside a string as \\n.", "اكتب الانتقال إلى سطر جديد داخل النص بصيغة \\n."],
+        ["Do not add a comma after the final test case.", "لا تضف فاصلة بعد حالة الاختبار الأخيرة."],
+        ["Back to problem editor", "العودة إلى محرر المسألة"],
+        ["JSON test case format — ARPACode", "تنسيق ملف اختبارات JSON — ARPACode"],
         ["Problem library", "مكتبة المسائل"], ["CODING CHALLENGE", "تحدٍ برمجي"],
         ["Problem statement", "وصف المسألة"], ["Take your time, think through the edge cases, and submit when you’re ready.", "فكّر في الحالات الطرفية، ثم أرسل حلك عندما تكون مستعدًا."],
         ["YOUR SOLUTION", "حلك"], ["Code workspace", "مساحة كتابة الكود"], ["WORKSPACE READY", "المحرر جاهز"],
@@ -192,6 +204,7 @@
         });
         root.lang = language;
         root.dir = language === "ar" ? "rtl" : "ltr";
+        document.title = translateValue(document.title, dict);
         safeSet("arpacode-language", language);
         updateControls();
         document.dispatchEvent(new CustomEvent("arpacode:language-changed", { detail: { language } }));

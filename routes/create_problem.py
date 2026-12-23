@@ -12,7 +12,12 @@ from database import (
 
 create_problem_bp = Blueprint("create_problem", __name__)
 ALLOWED_DIFFICULTIES = {"Easy", "Medium", "Hard"}
-MAX_TEST_CASES = 40
+MAX_TEST_CASES = 100
+
+
+@create_problem_bp.route("/learn-more/json_format", methods=["GET"])
+def json_format_help_route():
+    return render_template("json_format_help.html", username=session.get("username"))
 
 
 def _require_login():

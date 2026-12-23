@@ -45,6 +45,7 @@
                         <label class="import-tests-button" for="testCasesJson"><span aria-hidden="true">↑</span> Upload JSON file</label>
                         <input class="test-json-input" id="testCasesJson" type="file" accept=".json,application/json">
                         <span class="test-import-status" id="testImportStatus" role="status" aria-live="polite">Use numbered keys with an input and output for each test.</span>
+                        <a class="json-help-link" href="{{ url_for('create_problem.json_format_help_route') }}">Learn more <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="test-list" id="testCases">
                         {% for test in test_cases %}

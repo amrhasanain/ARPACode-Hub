@@ -1,0 +1,49 @@
+.json-help-page .json-help-wrap{width:min(820px,calc(100% - 36px));margin:32px auto 60px}
+.json-help-page .json-help-card{padding:clamp(21px,4vw,34px);border:1px solid #e4ded3;border-radius:16px;background:linear-gradient(145deg,#fffdf9,#faf7f1);box-shadow:0 10px 32px rgba(45,37,27,.07)}
+.json-help-page .json-help-card>.eyebrow{color:#786f63}
+.json-help-page .json-help-card h1{margin:11px 0 8px;color:#26231f;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,5vw,39px);letter-spacing:-.04em}
+.json-help-intro{max-width:650px;margin:0;color:#716c64;font-size:12px;line-height:1.8}
+.json-help-intro code,.json-example-heading code,.json-rules code{padding:2px 5px;border:1px solid #ecd8c8;border-radius:5px;background:#f7eee5;color:#96563b;font-family:var(--mono)}
+.json-example-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:26px}
+.json-example-heading>div{display:flex;align-items:center;gap:12px}
+.json-example-heading .section-number{width:auto;min-width:39px;padding:0 8px;border-color:#e7cdbc;background:#f6e9df;color:#995a3f;font-size:9px}
+.json-example-heading h2,.json-rules h2{margin:0 0 5px;color:#38332d;font-size:14px}
+.json-example-heading p{margin:0;color:#827b70;font-size:10px;line-height:1.6}
+.json-copy-button{height:35px;flex:0 0 auto;padding:0 12px;display:inline-flex;align-items:center;gap:7px;border:1px solid #dfc4b1;border-radius:8px;background:linear-gradient(135deg,#fffaf5,#f5e9de);box-shadow:0 3px 10px rgba(71,45,28,.06);color:#8f5036;font:10px var(--sans);font-weight:700;cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
+.json-copy-button:hover,.json-copy-button.is-copied{transform:translateY(-1px);border-color:#c66b45;background:#f6e5d8;color:#873f29;box-shadow:0 6px 15px rgba(128,71,45,.13)}
+.json-example{margin:14px 0 0;padding:18px 20px;overflow:auto;border:1px solid #263744;border-radius:10px;background:linear-gradient(145deg,#111b24,#0d151d);box-shadow:inset 0 1px rgba(255,255,255,.04);color:#dce9e5;font:11px/1.85 var(--mono);direction:ltr;text-align:left;white-space:pre}
+.json-example code{font:inherit}
+.json-example-status-row{min-height:31px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 3px;color:#827b70;font-size:9px}
+.json-copy-status{color:#537765;font-weight:700}
+.json-rules{margin-top:20px;padding:17px 19px;border:1px solid #e5ded3;border-radius:11px;background:linear-gradient(130deg,#f8f5ef,#fcfaf6)}
+.json-rules h2{display:flex;align-items:center;gap:8px}
+.json-rules h2:before{width:6px;height:6px;border-radius:50%;background:#63836c;box-shadow:0 0 8px #63836c55;content:""}
+.json-rules ul{margin:10px 0 0;padding-left:19px;color:#5f5a53;font-size:10px;line-height:1.85}
+.json-rules li{padding-left:2px}.json-rules li+li{margin-top:3px}.json-rules li::marker{color:#537765}
+.json-help-actions{display:flex;justify-content:flex-end;margin-top:19px;padding-top:17px;border-top:1px solid #e8e1d8}
+.json-back-button{min-height:40px;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;gap:16px;border:1px solid #c66b45;border-radius:8px;background:linear-gradient(110deg,#c66b45,#ad5837);box-shadow:0 5px 14px rgba(166,80,48,.18);color:#fff;text-decoration:none;font:10px var(--sans);font-weight:700;transition:transform .18s,box-shadow .18s,filter .18s}
+.json-back-button:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 8px 19px rgba(166,80,48,.25)}.json-back-button span:last-child{font-size:15px}
+
+:root[data-theme="dark"] .json-help-page .json-help-card{border-color:#45413a;background:linear-gradient(145deg,#2b2925,#25231f);box-shadow:0 16px 40px #0004}
+:root[data-theme="dark"] .json-help-page .json-help-card>.eyebrow{color:#c0a18f}
+:root[data-theme="dark"] .json-help-page .json-help-card h1{color:#f0e9e0}
+:root[data-theme="dark"] .json-help-intro,:root[data-theme="dark"] .json-example-heading p{color:#b1a99d}
+:root[data-theme="dark"] .json-help-intro code,:root[data-theme="dark"] .json-example-heading code,:root[data-theme="dark"] .json-rules code{border-color:#765344;background:#40332d;color:#efb18e}
+:root[data-theme="dark"] .json-example-heading h2,:root[data-theme="dark"] .json-rules h2{color:#eee9e1}
+:root[data-theme="dark"] .json-example-heading .section-number{border-color:#765344;background:#42342d;color:#efb18e}
+:root[data-theme="dark"] .json-copy-button{border-color:#765344;background:linear-gradient(135deg,#45342c,#382b27);color:#efb18e;box-shadow:0 3px 12px #0003}
+:root[data-theme="dark"] .json-copy-button:hover,:root[data-theme="dark"] .json-copy-button.is-copied{border-color:#d98b68;background:#50372c;color:#ffd1b5}
+:root[data-theme="dark"] .json-example{border-color:#48433b;background:linear-gradient(145deg,#171614,#11110f);color:#eee9e1}
+:root[data-theme="dark"] .json-example-status-row{color:#b1a99d}
+:root[data-theme="dark"] .json-copy-status{color:#9bbda0}
+:root[data-theme="dark"] .json-rules{border-color:#504b42;background:linear-gradient(130deg,#33312c,#2c2a25)}
+:root[data-theme="dark"] .json-rules h2:before{background:#91ae96;box-shadow:0 0 8px #91ae9655}
+:root[data-theme="dark"] .json-rules ul{color:#d0c9bf}
+:root[data-theme="dark"] .json-rules li::marker{color:#91ae96}
+:root[data-theme="dark"] .json-help-actions{border-color:#45413a}
+:root[data-theme="dark"] .json-back-button{border-color:#d98b68;background:linear-gradient(110deg,#b66b4d,#90543d);box-shadow:0 5px 16px #0004}
+:root[data-theme="dark"] .json-back-button:hover{background:linear-gradient(110deg,#d98b68,#ad6448);box-shadow:0 8px 20px #0005}
+:root[dir="rtl"] .json-rules ul{padding-right:19px;padding-left:0}
+:root[dir="rtl"] .json-back-button span:last-child{transform:rotate(180deg)}
+
+@media(max-width:520px){.json-help-page .json-help-wrap{width:calc(100% - 28px);margin:20px auto 40px}.json-help-page .json-help-card{padding:20px 15px}.json-example-heading{align-items:flex-start}.json-example-heading>div{gap:9px}.json-example-heading p{max-width:235px}.json-copy-button{height:32px;padding:0 9px;font-size:9px}.json-example{padding:14px;font-size:10px}.json-rules{padding:15px}.json-help-actions .json-back-button{width:100%}}
