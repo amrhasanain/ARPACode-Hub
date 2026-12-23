@@ -15,7 +15,7 @@
 [![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat&logo=markdown&logoColor=white)](https://commonmark.org/)
 [![Railway](https://img.shields.io/badge/Deployed_on-Railway-0B0D0E?style=flat&logo=railway&logoColor=white)](https://arpacode.up.railway.app/home)
 [![Source files](https://img.shields.io/badge/Source_files-47-blue?style=flat)](https://github.com/amrhasanain/ARPACode-Hub)
-[![Lines of code](https://img.shields.io/badge/Lines_of_code-4%2C979-blue?style=flat)](https://github.com/amrhasanain/ARPACode-Hub)
+[![Lines of code](https://img.shields.io/badge/Lines_of_code-6%2C682-blue?style=flat)](https://github.com/amrhasanain/ARPACode-Hub)
 [![Neon](https://img.shields.io/badge/Neon-PostgreSQL-00E599?style=flat&logo=neon&logoColor=black)](https://neon.tech/)
 
 
@@ -31,8 +31,8 @@ ARPACode is a coding practice platform where users can browse programming proble
 This is the largest project I have built so far.
 
 - 47 source files across Python, JavaScript, CSS, and HTML
-- 4,979 lines across those files
-- 36 Git commits across all branches
+- 6,682 lines across those files
+- 41 Git commits across all branches
 
 ## Features
 
