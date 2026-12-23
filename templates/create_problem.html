@@ -41,6 +41,11 @@
                 <div class="section-divider"></div>
                 <section class="tests-section">
                     <div class="form-section-heading tests-heading"><span class="section-number">02</span><div><h2>Test cases</h2><p>Private examples used to check submitted solutions.</p></div><span class="test-count" id="testCount">{{ test_cases|length }} TEST</span></div>
+                    <div class="test-import-row">
+                        <label class="import-tests-button" for="testCasesJson"><span aria-hidden="true">↑</span> Upload JSON file</label>
+                        <input class="test-json-input" id="testCasesJson" type="file" accept=".json,application/json">
+                        <span class="test-import-status" id="testImportStatus" role="status" aria-live="polite">Use numbered keys with an input and output for each test.</span>
+                    </div>
                     <div class="test-list" id="testCases">
                         {% for test in test_cases %}
                         <article class="test-card" data-test-card>

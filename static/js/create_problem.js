@@ -11,6 +11,8 @@
     const testTemplate = document.getElementById("testCaseTemplate");
     const addTestButton = document.getElementById("addTest");
     const testCount = document.getElementById("testCount");
+    const testCasesJson = document.getElementById("testCasesJson");
+    const testImportStatus = document.getElementById("testImportStatus");
     const saveButton = form?.querySelector(".save-button");
     let isSubmitting = false;
     let isDirty = false;
@@ -116,6 +118,10 @@
             removeButton.disabled = cards.length === 1;
             removeButton.setAttribute("aria-label", `Remove test case ${index + 1}`);
         });
+        addTestButton.disabled = cards.length >= 40;
+        addTestButton.innerHTML = cards.length >= 40
+            ? "Maximum of 40 test cases reached"
+            : '<span>＋</span> Add another test case';
     }
 
     titleInput.addEventListener("input", updatePreview);
@@ -125,16 +131,68 @@
     form.addEventListener("change", () => { isDirty = true; });
 
     addTestButton.addEventListener("click", () => {
-        if (testList.querySelectorAll("[data-test-card]").length >= 40) {
-            addTestButton.disabled = true;
-            addTestButton.textContent = "Maximum of 40 test cases reached";
-            return;
-        }
         testList.append(testTemplate.content.cloneNode(true));
         updateTestCards();
         isDirty = true;
         document.dispatchEvent(new CustomEvent("arpacode:content-updated"));
         testList.lastElementChild?.querySelector("textarea")?.focus();
+    });
+
+    testCasesJson?.addEventListener("change", async () => {
+        const file = testCasesJson.files?.[0];
+        if (!file) return;
+
+        const setImportStatus = (message, state) => {
+            testImportStatus.textContent = message;
+            testImportStatus.dataset.state = state;
+        };
+
+        if (file.size > 1024 * 1024) {
+            setImportStatus("JSON file must be 1 MB or smaller.", "error");
+            testCasesJson.value = "";
+            return;
+        }
+
+        try {
+            const parsed = JSON.parse(await file.text());
+            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+                throw new Error("The top level must be an object with numbered keys.");
+            }
+
+            const keys = Object.keys(parsed);
+            if (!keys.length) throw new Error("The JSON file contains no test cases.");
+            if (keys.length > 40) throw new Error("A maximum of 40 test cases is allowed.");
+            if (!keys.every((key) => /^\d+$/.test(key))) {
+                throw new Error('Each test case key must be a number, such as "1" or "2".');
+            }
+
+            const importedTests = keys
+                .sort((a, b) => Number(a) - Number(b))
+                .map((key) => {
+                    const test = parsed[key];
+                    if (!test || typeof test !== "object" || Array.isArray(test)
+                        || typeof test.input !== "string" || typeof test.output !== "string") {
+                        throw new Error(`Test ${key} must contain string "input" and "output" fields.`);
+                    }
+                    return { input: test.input, output: test.output };
+                });
+
+            const cards = importedTests.map((test) => {
+                const card = testTemplate.content.firstElementChild.cloneNode(true);
+                card.querySelector('textarea[name="test_input[]"]').value = test.input;
+                card.querySelector('textarea[name="test_output[]"]').value = test.output;
+                return card;
+            });
+            testList.replaceChildren(...cards);
+            updateTestCards();
+            setImportStatus(`Imported ${cards.length} test case${cards.length === 1 ? "" : "s"}.`, "success");
+            isDirty = true;
+            document.dispatchEvent(new CustomEvent("arpacode:content-updated"));
+        } catch (error) {
+            setImportStatus(`Could not import JSON: ${error.message}`, "error");
+        } finally {
+            testCasesJson.value = "";
+        }
     });
 
     testList.addEventListener("click", (event) => {
