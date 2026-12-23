@@ -24,3 +24,17 @@
 .markdown-body a{color:#79ddb0;text-decoration:underline;text-underline-offset:3px}
 .description-translation-status{padding:0 20px 14px;color:#d7b66f;font-size:10px;line-height:1.6}
 .description-translation-status[hidden]{display:none}
+.translation-tools{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 0}
+.translation-button,.translation-settings-button,.translation-dialog button{min-height:34px;padding:0 12px;border:1px solid var(--line,#d8d0c5);border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.translation-button{background:var(--accent,#c66b45);border-color:var(--accent,#c66b45);color:white}
+.translation-button:hover{background:var(--accent-hover,#ad5837)}
+.translation-settings-button,.translation-dialog button:not(.translation-button){background:var(--surface,#fffdf9);color:var(--ink,#26231f)}
+.translation-settings-button[hidden]{display:none}
+.translation-dialog{width:min(420px,calc(100% - 32px));padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.translation-dialog::backdrop{background:#17151388}
+.translation-dialog h2{margin:0 0 8px;font-size:20px}
+.translation-dialog p{color:var(--muted);font-size:12px;line-height:1.6}
+.translation-dialog label{display:grid;gap:6px;margin-top:12px;font-size:12px;font-weight:600}
+.translation-dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--surface-soft);color:var(--ink)}
+.translation-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.translation-dialog #translationSettingsStatus{color:var(--accent)}

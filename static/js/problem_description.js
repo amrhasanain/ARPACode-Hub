@@ -1,63 +1,94 @@
 (() => {
     const description = document.getElementById("problemDescription");
+    const dialog = document.getElementById("translationSettings");
+    const form = document.getElementById("translationSettingsForm");
+    if (!description || !dialog || !form) return;
+
+    const translateButton = document.getElementById("translateArabic");
+    const originalButton = document.getElementById("showOriginal");
     const status = document.getElementById("descriptionTranslationStatus");
-    if (!description || !status) return;
+    const settingsStatus = document.getElementById("translationSettingsStatus");
+    const original = description.innerHTML;
+    let saved = !form.elements.api_key.required;
+    let translated = null;
+    let translateAfterSave = false;
 
-    const sourceLanguage = description.dataset.sourceLanguage;
-    const originalHtml = description.innerHTML;
-    const translations = new Map();
-    const requests = new Map();
-
-    function showStatus(message) {
-        status.textContent = message;
-        status.hidden = !message;
+    function message(element, text) {
+        element.textContent = text;
+        element.hidden = !text;
     }
 
-    async function displayLanguage(language) {
-        const target = language === "ar" ? "ar" : "en";
-        if (target === sourceLanguage) {
-            description.innerHTML = originalHtml;
-            showStatus("");
-            return;
-        }
-        if (translations.has(target)) {
-            description.innerHTML = translations.get(target);
-            showStatus("");
-            return;
-        }
+    async function post(url, data) {
+        const response = await fetch(url, { method: "POST", body: data });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || "Request failed. Please try again.");
+        return payload;
+    }
 
-        showStatus(target === "ar" ? "جارٍ ترجمة الوصف…" : "Translating description…");
+    document.getElementById("openTranslationSettings").addEventListener("click", () => {
+        message(settingsStatus, "");
+        dialog.showModal();
+    });
+    document.getElementById("closeTranslationSettings").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+        form.elements.api_key.value = "";
+        translateAfterSave = false;
+    });
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const submit = form.querySelector('[type="submit"]');
+        submit.disabled = true;
         try {
-            let request = requests.get(target);
-            if (!request) {
-                const url = new URL(description.dataset.translationUrl, window.location.href);
-                url.searchParams.set("language", target);
-                request = fetch(url).then(async (response) => {
-                    const payload = await response.json();
-                    if (!response.ok) throw new Error(payload.error || "Translation failed");
-                    return payload.description_html;
-                });
-                requests.set(target, request);
-            }
-            const translatedHtml = await request;
-            translations.set(target, translatedHtml);
-            if (document.documentElement.lang === target) {
-                description.innerHTML = translatedHtml;
-                showStatus("");
+            await post(dialog.dataset.settingsUrl, new FormData(form));
+            saved = true;
+            translated = null;
+            form.elements.api_key.required = false;
+            form.elements.api_key.placeholder = "Leave blank to keep saved key";
+            const shouldTranslate = translateAfterSave;
+            dialog.close();
+            message(status, "Provider settings saved for this session.");
+            if (shouldTranslate) {
+                translateButton.click();
             }
         } catch (error) {
-            requests.delete(target);
-            if (document.documentElement.lang === target) {
-                showStatus(target === "ar"
-                    ? "تعذرت الترجمة الآن. جرّب مرة أخرى لاحقًا."
-                    : "Translation is unavailable right now. Try again later.");
-            }
-            console.error("Problem description translation failed:", error);
+            message(settingsStatus, error.message);
+        } finally {
+            submit.disabled = false;
         }
-    }
-
-    document.addEventListener("arpacode:language-changed", (event) => {
-        displayLanguage(event.detail?.language || document.documentElement.lang);
     });
-    displayLanguage(document.documentElement.lang);
+
+    translateButton.addEventListener("click", async () => {
+        if (!saved) {
+            translateAfterSave = true;
+            dialog.showModal();
+            return;
+        }
+        translateButton.disabled = true;
+        message(status, "Translating to Arabic…");
+        try {
+            if (!translated) {
+                const data = new FormData();
+                data.set("csrf_token", form.elements.csrf_token.value);
+                translated = (await post(dialog.dataset.translateUrl, data)).description_html;
+            }
+            description.innerHTML = translated;
+            description.setAttribute("dir", "rtl");
+            description.setAttribute("lang", "ar");
+            originalButton.hidden = false;
+            message(status, "");
+        } catch (error) {
+            message(status, error.message);
+        } finally {
+            translateButton.disabled = false;
+        }
+    });
+
+    originalButton.addEventListener("click", () => {
+        description.innerHTML = original;
+        description.removeAttribute("dir");
+        description.removeAttribute("lang");
+        originalButton.hidden = true;
+        message(status, "");
+    });
 })();

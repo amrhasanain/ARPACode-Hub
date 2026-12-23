@@ -16,7 +16,7 @@ from database import (
     save_contest_submission,
 )
 from judge import judge
-from markdown_translation import description_language
+from routes.problem import translation_ui_context
 from markdown_utils import render_markdown
 
 contests_bp = Blueprint("contests", __name__)
@@ -134,7 +134,6 @@ def contest_problem(contest_id, problem_id):
         problem_difficulty=problem["difficulty"],
         time_limit_seconds=problem["time_limit_seconds"],
         problem_description_html=render_markdown(problem["description"]),
-        description_source_language=description_language(problem["description"]),
         creator=problem["creator"],
         visibility=problem["visibility"],
         can_manage_visibility=(
@@ -142,11 +141,7 @@ def contest_problem(contest_id, problem_id):
             or get_user_role(session["username"]) in {"super_admin", "contest_admin"}
         ),
         can_edit_problem=False,
-        description_translation_url=url_for(
-            "problem.translate_problem_description",
-            problem_id=problem_id,
-            contest_id=contest_id,
-        ),
+        **translation_ui_context(problem_id, contest_id),
         username=session["username"],
         csrf_token=_csrf_token(),
         contest_id=contest_id,

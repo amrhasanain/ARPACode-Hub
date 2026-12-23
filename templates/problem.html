@@ -20,7 +20,28 @@
         <section class="statement-column">
             <div class="breadcrumbs"><a href="{{ url_for('home._home_') }}">Problems</a><span>/</span><span>{{ problem_name }}</span></div>
             <div class="problem-heading"><div class="problem-kicker">CODING CHALLENGE</div><h1>{{ problem_name }}</h1><div class="problem-heading-meta"><span class="difficulty-badge difficulty-{{ problem_difficulty|lower }}"><i></i>{{ problem_difficulty }}</span><span class="difficulty-badge">TIME LIMIT · C++ {{ time_limit_seconds }}s · Python {{ time_limit_seconds * 5 }}s / test</span>{% if visibility == 'hidden' %}<span class="visibility-badge">Hidden</span>{% endif %}{% if can_edit_problem and not contest_id %}<a class="edit-problem-link" href="{{ url_for('create_problem.edit_problem_route', problem_id=problem_id) }}"><span class="edit-problem-icon" aria-hidden="true">✎</span><span>Edit problem</span></a>{% endif %}{% if can_manage_visibility and not contest_id %}<form class="visibility-form" action="{{ url_for('problem.change_problem_visibility', problem_id=problem_id) }}" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="visibility" value="{{ 'public' if visibility == 'hidden' else 'hidden' }}"><button class="visibility-action-button {{ 'is-publish' if visibility == 'hidden' else 'is-hide' }}" type="submit"><span class="visibility-action-icon" aria-hidden="true">{{ '↑' if visibility == 'hidden' else '◉' }}</span><span>{{ 'Publish problem' if visibility == 'hidden' else 'Make hidden' }}</span></button></form>{% endif %}{% if creator == username and not contest_id %}<form class="delete-problem-form" id="deleteProblemForm" action="{{ url_for('problem.delete_problem_route', problem_id=problem_id) }}" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="delete-problem-button" type="submit"><span aria-hidden="true">⌫</span> Delete problem</button></form>{% endif %}</div></div>
-              <article class="statement-card"><div class="statement-title"><span class="statement-icon">⌘</span><h2>Problem statement</h2></div><div class="statement-body markdown-body" id="problemDescription" data-source-language="{{ description_source_language }}" data-translation-url="{{ description_translation_url }}">{{ problem_description_html }}</div><div class="description-translation-status" id="descriptionTranslationStatus" role="status" aria-live="polite" hidden></div></article>
+            <article class="statement-card">
+                <div class="statement-title"><span class="statement-icon">⌘</span><h2>Problem statement</h2></div>
+                <div class="translation-tools">
+                    <button class="translation-button" id="translateArabic" type="button">Translate to Arabic</button>
+                    <button class="translation-settings-button" id="openTranslationSettings" type="button">Provider settings</button>
+                    <button class="translation-settings-button" id="showOriginal" type="button" hidden>Show original</button>
+                </div>
+                <div class="statement-body markdown-body" id="problemDescription">{{ problem_description_html }}</div>
+                <div class="description-translation-status" id="descriptionTranslationStatus" role="status" aria-live="polite" hidden></div>
+                <dialog class="translation-dialog" id="translationSettings" data-settings-url="{{ translation_settings_action }}" data-translate-url="{{ translation_action }}">
+                    <form id="translationSettingsForm">
+                        <h2>Translation provider</h2>
+                        <p>Enter an OpenAI-compatible API URL, model name, and key. Your key is saved for this session.</p>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <label>Provider URL<input type="url" name="provider_url" placeholder="https://api.openai.com/v1" value="{{ translation_provider_url }}" required></label>
+                        <label>Model<input name="model" placeholder="Model name" value="{{ translation_model }}" required></label>
+                        <label>API key<input type="password" name="api_key" autocomplete="off" placeholder="{{ 'Leave blank to keep saved key' if translation_settings_saved else 'Enter API key' }}" {% if not translation_settings_saved %}required{% endif %}></label>
+                        <div class="translation-dialog-actions"><button type="button" id="closeTranslationSettings">Cancel</button><button class="translation-button" type="submit">Save settings</button></div>
+                        <p id="translationSettingsStatus" role="status" aria-live="polite"></p>
+                    </form>
+                </dialog>
+            </article>
             <div class="statement-note"><span class="note-icon">✦</span><p>Take your time, think through the edge cases, and submit when you’re ready.</p></div>
         </section>
         <section class="editor-column" aria-label="Code editor">

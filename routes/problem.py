@@ -1,7 +1,8 @@
 import hmac
 import secrets
 
-from flask import Blueprint, abort, current_app, flash, jsonify, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, session, url_for
+from flask import current_app
 
 from database import (
     delete_problem, get_contest, get_problem, get_user_role,
@@ -9,9 +10,13 @@ from database import (
     set_problem_visibility,
 )
 from markdown_utils import render_markdown
-from markdown_translation import TranslationError, description_language, translate_markdown
+from translation_provider import (
+    TranslationProviderError, decrypt_api_key, encrypt_api_key,
+    normalize_provider_endpoint, translate_markdown_with_provider,
+)
 
 problem = Blueprint("problem", __name__)
+TRANSLATION_SESSION_KEY = "problem_translation_provider"
 
 
 def _require_login():
@@ -34,6 +39,52 @@ def _can_view_problem(problem_data, username, contest_id=None):
         and is_contest_problem(contest_id, problem_data["id"])
         and is_contest_participant(contest_id, username)
     )
+
+
+def translation_ui_context(problem_id, contest_id=None):
+    settings = session.get(TRANSLATION_SESSION_KEY, {})
+    values = {"problem_id": problem_id}
+    if contest_id is not None:
+        values["contest_id"] = contest_id
+    return {
+        "translation_settings_saved": bool(settings.get("api_key_encrypted")),
+        "translation_provider_url": settings.get("provider_url", ""),
+        "translation_model": settings.get("model", ""),
+        "translation_settings_action": url_for("problem.save_translation_settings", **values),
+        "translation_action": url_for("problem.translate_problem_description", **values),
+    }
+
+
+def _translation_request_problem(problem_id):
+    problem_data = get_problem(problem_id)
+    if problem_data is None:
+        abort(404)
+    contest_id_value = request.args.get("contest_id", "").strip()
+    try:
+        contest_id = int(contest_id_value) if contest_id_value else None
+    except ValueError:
+        abort(400)
+
+    username = session["username"]
+    if contest_id is None:
+        if not _can_view_problem(problem_data, username):
+            abort(404)
+    else:
+        contest = get_contest(contest_id)
+        if (
+            contest is None
+            or contest["status"] != "Live"
+            or not is_contest_problem(contest_id, problem_id)
+            or not is_contest_participant(contest_id, username)
+        ):
+            abort(404)
+    return problem_data
+
+
+def _valid_translation_csrf():
+    expected = session.get("_csrf_token", "")
+    supplied = request.form.get("csrf_token", "")
+    return bool(expected and hmac.compare_digest(expected, supplied))
 
 
 @problem.route("/problems/<int:problem_id>")
@@ -67,46 +118,64 @@ def problem_route(problem_id):
         problem_difficulty=problem_data["difficulty"],
         time_limit_seconds=problem_data["time_limit_seconds"],
         problem_description_html=render_markdown(problem_data["description"]),
-        description_source_language=description_language(problem_data["description"]),
         creator=problem_data["creator"],
         visibility=problem_data["visibility"],
         username=session["username"],
         can_manage_visibility=can_manage_problem,
         can_edit_problem=can_manage_problem and not contest_is_live,
-        description_translation_url=url_for(
-            "problem.translate_problem_description", problem_id=problem_id
-        ),
+        **translation_ui_context(problem_id),
         csrf_token=csrf_token,
     )
 
 
-@problem.route("/problems/<int:problem_id>/description-translation")
+@problem.route("/problems/<int:problem_id>/translation-settings", methods=["POST"])
+def save_translation_settings(problem_id):
+    if "username" not in session:
+        return jsonify(error="Please log in first."), 401
+    if not _valid_translation_csrf():
+        return jsonify(error="Please refresh the page and try again."), 400
+    _translation_request_problem(problem_id)
+    provider_url = request.form.get("provider_url", "").strip()
+    model = request.form.get("model", "").strip()
+    api_key = request.form.get("api_key", "").strip()
+    previous = session.get(TRANSLATION_SESSION_KEY, {})
+    if not model or len(model) > 120 or len(api_key) > 512:
+        return jsonify(error="Enter a model and a valid API key."), 400
+    if not api_key and not previous.get("api_key_encrypted"):
+        return jsonify(error="Enter an API key."), 400
+    try:
+        endpoint = normalize_provider_endpoint(provider_url)
+        if not api_key and endpoint != previous.get("provider_url"):
+            return jsonify(error="Enter an API key for the new provider URL."), 400
+        encrypted_key = (
+            encrypt_api_key(api_key, current_app.secret_key)
+            if api_key else previous["api_key_encrypted"]
+        )
+    except TranslationProviderError as error:
+        return jsonify(error=str(error)), 400
+    session[TRANSLATION_SESSION_KEY] = {
+        "provider_url": endpoint, "model": model, "api_key_encrypted": encrypted_key,
+    }
+    return jsonify(saved=True, provider_url=endpoint, model=model)
+
+
+@problem.route("/problems/<int:problem_id>/description-translation", methods=["POST"])
 def translate_problem_description(problem_id):
-    login_redirect = _require_login()
-    if login_redirect:
-        return login_redirect
-
-    target = request.args.get("language", "")
-    if target not in {"ar", "en"}:
-        abort(400)
-
-    problem_data = get_problem(problem_id)
-    if problem_data is None:
-        abort(404)
-    contest_id_value = request.args.get("contest_id")
+    if "username" not in session:
+        return jsonify(error="Please log in first."), 401
+    if not _valid_translation_csrf():
+        return jsonify(error="Please refresh the page and try again."), 400
+    problem_data = _translation_request_problem(problem_id)
+    settings = session.get(TRANSLATION_SESSION_KEY, {})
+    if not settings.get("api_key_encrypted"):
+        return jsonify(error="Save your provider settings first."), 400
     try:
-        contest_id = int(contest_id_value) if contest_id_value else None
-    except ValueError:
-        abort(400)
-    if not _can_view_problem(problem_data, session["username"], contest_id):
-        abort(404)
-
-    try:
-        translated = translate_markdown(problem_data["description"], target)
-    except TranslationError:
-        current_app.logger.exception("Markdown translation failed for problem %s", problem_id)
-        return jsonify(error="Translation service is temporarily unavailable."), 503
-
+        api_key = decrypt_api_key(settings["api_key_encrypted"], current_app.secret_key)
+        translated = translate_markdown_with_provider(
+            problem_data["description"], settings["provider_url"], settings["model"], api_key,
+        )
+    except TranslationProviderError as error:
+        return jsonify(error=str(error)), 502
     return jsonify(description_html=str(render_markdown(translated)))
 
 

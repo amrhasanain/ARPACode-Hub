@@ -3,6 +3,7 @@ python-dotenv
 psycopg[binary]
 argon2-cffi
 httpx
+cryptography
 Markdown
 bleach
 gunicorn
