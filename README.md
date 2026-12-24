@@ -8,7 +8,7 @@
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Judge0](https://img.shields.io/badge/Judge0-2F855A?style=flat)](https://judge0.com/)
+[![OnlineCompiler](https://img.shields.io/badge/OnlineCompiler-2563EB?style=flat)](https://onlinecompiler.io/docs)
 [![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat&logo=c%2B%2B&logoColor=white)](https://isocpp.org/)
 [![psycopg](https://img.shields.io/badge/psycopg-336791?style=flat&logo=postgresql&logoColor=white)](https://www.psycopg.org/)
@@ -50,6 +50,6 @@ This is the largest project I have built so far.
 
 - Python and Flask
 - PostgreSQL with psycopg
-- Judge0 for code execution
+- OnlineCompiler API for code execution
 - HTML, CSS, and Vanilla JavaScript
 .

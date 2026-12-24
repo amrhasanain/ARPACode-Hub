@@ -39,8 +39,8 @@ def _submit_(problem_id):
             passed=0,
             total=len(tests),
         )
-    except judge.JudgeError:
-        error_message = "Judge error"
+    except judge.JudgeError as error:
+        error_message = str(error)
     except httpx.HTTPError as error:
         current_app.logger.exception(
             "Judge service request failed while judging problem %s", problem_id

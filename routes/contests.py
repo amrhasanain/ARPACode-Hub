@@ -189,8 +189,8 @@ def contest_submit(contest_id, problem_id):
         )
     except ValueError as error:
         error_message = str(error)
-    except judge.JudgeError:
-        error_message = "Judge error"
+    except judge.JudgeError as error:
+        error_message = str(error)
     except httpx.HTTPError as error:
         current_app.logger.exception("Judge service failed for contest %s", contest_id)
         error_message = judge.service_error_message(error)
