@@ -40,3 +40,40 @@
 .translation-dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--surface-soft);color:var(--ink)}
 .translation-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .translation-dialog #translationSettingsStatus{color:var(--accent)}
+
+/* Use the viewport for the statement and editor on desktop. */
+@media(min-width:761px){
+    body.problem-page{height:100dvh;overflow:hidden}
+    body.problem-page .workspace{width:100%!important;max-width:none!important;height:calc(100dvh - 72px);margin:0!important;padding:14px 16px 18px;grid-template-columns:minmax(280px,42fr) minmax(0,58fr);grid-template-rows:minmax(0,1fr);gap:14px!important;align-items:stretch}
+    .problem-page .workspace:has(>.flash-message){grid-template-rows:auto minmax(0,1fr)}
+    .problem-page .statement-column,.problem-page .editor-column{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    .problem-page .statement-column{padding:18px clamp(14px,2vw,30px) 18px 12px}
+    .problem-page .editor-column{display:flex;flex-direction:column;overflow:hidden}
+    .problem-page .editor-card{display:flex;flex-direction:column;flex:1;min-height:0}
+    .problem-page #solutionForm{display:flex;flex-direction:column;flex:1;min-height:0}
+    .problem-page .editor-heading,.problem-page .editor-toolbar,.problem-page .editor-footer,.problem-page .submit-row,.problem-page .shortcut-hint{flex:0 0 auto}
+    .problem-page .editor-heading{height:60px}
+    .problem-page .editor-frame{height:auto;min-height:140px;flex:1 1 0}
+    .problem-page .statement-body{font-size:14px;line-height:1.8;padding:22px 24px}
+    .problem-page .statement-title{padding:16px 24px}
+    .problem-page .breadcrumbs{margin-bottom:20px}
+    .problem-page .problem-heading{margin-bottom:20px}
+    .problem-page .shortcut-hint{margin-top:8px}
+}
+@media(min-width:761px) and (max-width:1000px){
+    .problem-page .workspace{grid-template-columns:minmax(230px,40fr) minmax(0,60fr);padding:10px;gap:10px!important}
+    .problem-page .statement-column{padding:12px 8px}
+}
+@media(max-width:760px){
+    body.problem-page .workspace{width:100%!important;padding:0 14px;margin:18px auto 64px!important;gap:18px!important}
+    .problem-page .editor-frame{height:clamp(350px,60dvh,600px)}
+}
+.problem-page .statement-body{font-size:clamp(16px,1.15vw,19px);line-height:1.85}
+.problem-page .statement-title h2{font-size:17px}
+.problem-page .problem-heading h1{font-size:clamp(32px,3.2vw,48px)}
+.problem-page .statement-note p{font-size:13px}
+.problem-page .statement-body pre{font-size:.88em}
+@media(max-width:760px){
+    .problem-page .statement-body{font-size:16px;line-height:1.8}
+    .problem-page .problem-heading h1{font-size:32px}
+}
