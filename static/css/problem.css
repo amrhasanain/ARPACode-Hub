@@ -68,12 +68,12 @@
     body.problem-page .workspace{width:100%!important;padding:0 14px;margin:18px auto 64px!important;gap:18px!important}
     .problem-page .editor-frame{height:clamp(350px,60dvh,600px)}
 }
-.problem-page .statement-body{font-size:clamp(16px,1.15vw,19px);line-height:1.85}
+.problem-page .statement-body{font-size:15px;line-height:1.75}
 .problem-page .statement-title h2{font-size:17px}
 .problem-page .problem-heading h1{font-size:clamp(32px,3.2vw,48px)}
 .problem-page .statement-note p{font-size:13px}
 .problem-page .statement-body pre{font-size:.88em}
 @media(max-width:760px){
-    .problem-page .statement-body{font-size:16px;line-height:1.8}
+    .problem-page .statement-body{font-size:14.5px;line-height:1.75}
     .problem-page .problem-heading h1{font-size:32px}
 }
