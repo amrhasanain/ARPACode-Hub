@@ -52,3 +52,4 @@ This is the largest project I have built so far.
 - PostgreSQL with psycopg
 - Judge0 for code execution
 - HTML, CSS, and Vanilla JavaScript
+.
