@@ -41,11 +41,11 @@ def _submit_(problem_id):
         )
     except judge.JudgeError:
         error_message = "Judge error"
-    except httpx.HTTPError:
+    except httpx.HTTPError as error:
         current_app.logger.exception(
             "Judge service request failed while judging problem %s", problem_id
         )
-        error_message = "Could not connect to the judge service"
+        error_message = judge.service_error_message(error)
 
     if "error_message" in locals():
         return render_template(

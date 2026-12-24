@@ -191,9 +191,9 @@ def contest_submit(contest_id, problem_id):
         error_message = str(error)
     except judge.JudgeError:
         error_message = "Judge error"
-    except httpx.HTTPError:
+    except httpx.HTTPError as error:
         current_app.logger.exception("Judge service failed for contest %s", contest_id)
-        error_message = "Could not connect to the judge service"
+        error_message = judge.service_error_message(error)
 
     if error_message:
         return render_template(

@@ -17,6 +17,19 @@ class JudgeError(Exception):
     pass
 
 
+def service_error_message(error):
+    if isinstance(error, httpx.HTTPStatusError):
+        status = error.response.status_code
+        if status == 429:
+            return "Judge service rate limit reached. Please try again later."
+        if status >= 500:
+            return "Judge service is temporarily unavailable. Please try again later."
+        return f"Judge service returned HTTP {status}. Please contact the administrator."
+    if isinstance(error, httpx.TimeoutException):
+        return "Judge service timed out. Please try again later."
+    return "Could not connect to the judge service"
+
+
 @lru_cache(maxsize=1)
 def get_languages():
     response = client.get(f"{JUDGE0_URL}/languages")
